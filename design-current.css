@@ -37,11 +37,11 @@
 .home-current #home .hero-copy .eyebrow{font-size:14px;max-width:250px;margin-bottom:16px}
 .home-current #home h1{font-size:clamp(44px,8.5svh,68px);max-width:620px;letter-spacing:-2px}
 .home-current #home .hero-offer{position:relative;bottom:auto;height:auto;margin-top:auto;padding:24px 0}
-.home-current #home .offer-grid{row-gap:14px}
-.home-current #home .offer-grid h2{font-size:28px}
-.home-current #home .offer-description{font-size:14px}
-.home-current #home .offer-status{font-size:13px;padding:7px 10px;margin-bottom:10px}
-.home-current #home .offer-grid>.button{height:39px;min-height:39px;font-size:14px;padding:10px 18px}
+.home-current #home .offer-grid{row-gap:16.8px}
+.home-current #home .offer-grid h2{font-size:33.6px;max-width:352.8px}
+.home-current #home .offer-description{font-size:16.8px}
+.home-current #home .offer-status{font-size:15.6px;padding:8.4px 12px;margin-bottom:12px}
+.home-current #home .offer-grid>.button{height:46.8px;min-height:46.8px;font-size:16.8px;padding:12px 21.6px}
 @media(max-width:1100px) and (min-width:851px){.home-current #home .header nav{gap:14px;font-size:11px}}
 @media(max-width:850px){.home-current #home .header-top{grid-template-columns:1fr auto}.home-current #home .header-logo{grid-column:1}.home-current #home .header-contact{grid-column:2}.home-current #home .header nav{gap:12px}}
 @media(max-width:560px){
@@ -55,9 +55,11 @@
  .home-current #home .hero-copy .eyebrow{font-size:12px;max-width:225px;margin-bottom:14px}
  .home-current #home h1{font-size:clamp(30px,8.7vw,44px);letter-spacing:-1px}
  .home-current #home .hero-offer{padding:20px 0}
- .home-current #home .offer-grid{gap:12px}
- .home-current #home .offer-grid h2{font-size:25px}
- .home-current #home .offer-description{font-size:13px}
- .home-current #home .offer-status{font-size:11px;padding:6px 8px;margin-bottom:8px}
- .home-current #home .offer-grid>.button{max-width:calc(100% - 85px);font-size:12px;padding-inline:14px}
+ .home-current #home .offer-grid{gap:14.4px}
+ .home-current #home .offer-grid h2{font-size:30px}
+ .home-current #home .offer-description{font-size:15.6px}
+ .home-current #home .offer-status{font-size:13.2px;padding:7.2px 9.6px;margin-bottom:9.6px}
+ .home-current #home .offer-grid>.button{max-width:calc(100% - 96px);font-size:14.4px;padding-inline:16.8px}
 }
+
+.home-current #home .slider-controls{gap:9.6px}.home-current #home .slider-controls button,.home-current #home .slider-controls img{width:38.4px;height:38.4px}
