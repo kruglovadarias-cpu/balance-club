@@ -19,3 +19,45 @@
 @media(min-width:851px){.design-current .footer{height:650px;min-height:650px}.design-current .footer-top{height:220px}.design-current .footer-bottom{height:321px;padding-bottom:20px}.design-current .footer-line{height:45px}.design-current .footer-info .legal-links{margin-top:36px}}
 @media(max-width:560px){.home-current .principle-grid{margin-top:60px}.home-current .reviews h2,.home-current .team h2{font-size:32px}.home-current .gallery-track,.home-current .team-track{margin-left:0;width:100%;max-width:100%}.home-current .team-track{padding-left:20px}.design-current .footer-bottom{height:auto;min-height:0}.design-current .footer-top{height:auto}.design-current .footer-info .legal-links{margin-top:24px}.design-current .catalog-tile .asset-frame{aspect-ratio:330/280!important}.design-current.page-service .content-section .tile-copy p{font-size:12px}}
 @media(min-width:851px){.design-current.page-service .detail-copy{min-height:1782px}.design-current.page-service .content-section>.back-link{display:block}.design-current.page-service .blog-grid{min-height:502px}.design-current.page-catalog .catalog-tile .asset-frame,.design-current.page-injections .catalog-tile .asset-frame{height:280px;aspect-ratio:auto!important}.design-current .catalog-results .tile-copy{min-height:88px;height:88px}.design-current .catalog-results .tile-copy h3{line-height:19px}.design-current .catalog-results .tile-copy p{line-height:19px}.design-current .catalog-tile .tile-copy{overflow:hidden}.design-current .catalog-results .tile-copy{padding-top:20px;padding-bottom:24px}}
+
+/* Compact homepage: keep the complete offer inside the first viewport. */
+.home-current #home.hero{height:100svh;min-height:600px;display:flex;flex-direction:column}
+.home-current #home .header-top{height:68px;grid-template-columns:1fr 120px 1fr}
+.home-current #home .header-logo{width:120px;height:40px}
+.home-current #home .header-logo img{max-width:100%;max-height:100%;width:auto;height:auto}
+.home-current #home .header-address{font-size:12px;max-width:270px}
+.home-current #home .header-contact{gap:14px;font-size:11px}
+.home-current #home .header-contact .phone{font-size:14px;margin-bottom:4px}
+.home-current #home .header-contact .button{height:35px;min-height:35px;padding:9px 14px;font-size:12px}
+.home-current #home .header-bottom{height:38px}
+.home-current #home .header nav{font-size:12px;gap:24px}
+.home-current #home .header-socials img{width:23px;height:23px}
+.home-current #home .search-toggle{font-size:12px;gap:7px}
+.home-current #home .hero-copy{margin-top:24px}
+.home-current #home .hero-copy .eyebrow{font-size:14px;max-width:250px;margin-bottom:16px}
+.home-current #home h1{font-size:clamp(44px,8.5svh,68px);max-width:620px;letter-spacing:-2px}
+.home-current #home .hero-offer{position:relative;bottom:auto;height:auto;margin-top:auto;padding:24px 0}
+.home-current #home .offer-grid{row-gap:14px}
+.home-current #home .offer-grid h2{font-size:28px}
+.home-current #home .offer-description{font-size:14px}
+.home-current #home .offer-status{font-size:13px;padding:7px 10px;margin-bottom:10px}
+.home-current #home .offer-grid>.button{height:39px;min-height:39px;font-size:14px;padding:10px 18px}
+@media(max-width:1100px) and (min-width:851px){.home-current #home .header nav{gap:14px;font-size:11px}}
+@media(max-width:850px){.home-current #home .header-top{grid-template-columns:1fr auto}.home-current #home .header-logo{grid-column:1}.home-current #home .header-contact{grid-column:2}.home-current #home .header nav{gap:12px}}
+@media(max-width:560px){
+ .home-current #home.hero{min-height:640px}
+ .home-current #home .header-top{height:64px;grid-template-columns:minmax(0,1fr) auto auto}
+ .home-current #home .header-logo{width:100px;height:34px}
+ .home-current #home .header-contact .button{font-size:11px;padding:8px 10px;height:32px;min-height:32px}
+ .home-current #home .header-bottom{height:0;min-height:0}
+ .home-current #home .header nav{font-size:16px;gap:20px}
+ .home-current #home .hero-copy{margin-top:26px}
+ .home-current #home .hero-copy .eyebrow{font-size:12px;max-width:225px;margin-bottom:14px}
+ .home-current #home h1{font-size:clamp(30px,8.7vw,44px);letter-spacing:-1px}
+ .home-current #home .hero-offer{padding:20px 0}
+ .home-current #home .offer-grid{gap:12px}
+ .home-current #home .offer-grid h2{font-size:25px}
+ .home-current #home .offer-description{font-size:13px}
+ .home-current #home .offer-status{font-size:11px;padding:6px 8px;margin-bottom:8px}
+ .home-current #home .offer-grid>.button{max-width:calc(100% - 85px);font-size:12px;padding-inline:14px}
+}

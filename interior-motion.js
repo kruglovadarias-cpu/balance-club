@@ -12,10 +12,10 @@
   const title = story.querySelector('.display-title');
   const gallery = story.querySelector('.interior-gallery');
   const firstSlide = gallery.querySelector('.gallery-track img');
-  const layers = [visit, about].filter(Boolean);
+  const layers = [visit, about];
   const media = gsap.matchMedia();
-  const phases = visit ? ['clear', 'visit', 'about', 'exit'] : ['clear', 'about', 'exit'];
-  const boundaries = visit ? [.16, .48, .76] : [.16, .76];
+  const phases = ['clear', 'visit', 'about', 'exit'];
+  const boundaries = [.16, .48, .76];
   const phaseAt = progress => phases[boundaries.filter(value => progress >= value).length];
   const setLayer = (layer, visible) => {
     layer.inert = !visible;
@@ -100,7 +100,7 @@
         // A small dead band prevents trackpad jitter at the border between two scenes.
         let index = phases.indexOf(desiredPhase);
         if (index < 0) index = phases.indexOf(phaseAt(progress));
-        while (index < phases.length - 1 && progress >= boundaries[index] + .015) index++;
+        while (index < 3 && progress >= boundaries[index] + .015) index++;
         while (index > 0 && progress < boundaries[index - 1] - .015) index--;
         if (phases[index] !== desiredPhase) requestText(phases[index]);
         setLayer(gallery, progress >= .945);
@@ -136,8 +136,8 @@
         splits = [];
         lines.clear();
         phase = desiredPhase = undefined;
-        gsap.set([...layers, photo, picture, overlay, title, gallery], {clearProps: 'all'});
-        gsap.set([...layers, gallery], {autoAlpha: 0});
+        gsap.set([visit, about, photo, picture, overlay, title, gallery], {clearProps: 'all'});
+        gsap.set([visit, about, gallery], {autoAlpha: 0});
         gsap.set(title, {yPercent: 115, autoAlpha: 0});
         // Keep the blur radius fixed; fade the composited layer instead of repainting a new blur every frame.
         gsap.set(overlay, {autoAlpha: 0});
@@ -199,8 +199,8 @@
         splits.forEach(split => split.revert());
         story.classList.remove('is-animated');
         delete story.dataset.textPhase;
-        gsap.set([...layers, photo, picture, overlay, title, gallery, ...story.querySelectorAll('.button')], {clearProps: 'all'});
-        [...layers, gallery].forEach(layer => {layer.inert = false; layer.removeAttribute('aria-hidden');});
+        gsap.set([visit, about, photo, picture, overlay, title, gallery, ...story.querySelectorAll('.button')], {clearProps: 'all'});
+        [visit, about, gallery].forEach(layer => {layer.inert = false; layer.removeAttribute('aria-hidden');});
       };
     });
   });
