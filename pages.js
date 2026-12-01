@@ -110,7 +110,7 @@
   }));
   // Reveal only the supplied cards; never invent extra services or publications.
   const tiles = $$('.catalog-tile');
-  if (tiles.length > 12 && groups.length) {
+  if (tiles.length > 12 && groups.length && !document.body.classList.contains('design-current')) {
     tiles.slice(12).forEach(n => n.hidden = true);
     const more = $('[data-expand-cards]');
     more.textContent = 'Показать ещё ' + (tiles.length - 12) + ' услуг';

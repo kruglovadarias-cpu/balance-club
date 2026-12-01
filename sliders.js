@@ -59,7 +59,7 @@ createCarousel(document.querySelector('.gallery-track'), {label:'Интерье�
 
 // The second offer reuses the gift certificate content supplied in the design.
 const offers = [
-  {title:'RF-лифтинг Scarlet<br>— скидка 10%', status:'Акция 28.11.2026', text:'Лицо + шея от 36 500 ₽ + ФДТ<br>+ зона вокруг глаз в подарок', button:'Подробнее об акции', gift:false},
+  {title:document.body.classList.contains('home-current') ? 'Первый визит<br>со скидкой 30%' : 'RF-лифтинг Scarlet<br>— скидка 10%', status:'Акция 28.11.2026', text:'Лицо + шея от 36 500 ₽ + ФДТ<br>+ зона вокруг глаз в подарок', button:'Подробнее об акции', gift:false},
   {title:'Подарочный<br>сертификат', status:'3 000 ₽ · 5 000 ₽ · 10 000 ₽', text:'Подарите заботу о себе', button:'Подарить сертификат', gift:true}
 ];
 let offerIndex = 0;

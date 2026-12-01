@@ -1,0 +1,543 @@
+{
+  "figma_page": "1070:13938",
+  "frames": {
+    "home": "1070:14691",
+    "catalog": "1071:15463",
+    "injections": "1071:15327",
+    "service": "1075:23493"
+  },
+  "assets": {
+    "catalog": [
+      {
+        "variable": "imgYandexMapsIcon2",
+        "file": "assets/a795f.svg"
+      },
+      {
+        "variable": "imgBorder",
+        "file": "assets/c4e1a.svg"
+      },
+      {
+        "variable": "imgFrame1948761665",
+        "file": "assets/6fc99.svg"
+      },
+      {
+        "variable": "imgGroup1171276472",
+        "file": "assets/f2cb2.svg"
+      },
+      {
+        "variable": "imgGroup1171276471",
+        "file": "assets/15ff8.svg"
+      },
+      {
+        "variable": "imgGroup1171276470",
+        "file": "assets/f3ef5.svg"
+      },
+      {
+        "variable": "img1",
+        "file": "assets/0589a.svg"
+      },
+      {
+        "variable": "imgRectangle23996",
+        "file": "assets/6219a.png"
+      },
+      {
+        "variable": "imgRectangle23997",
+        "file": "assets/18903.png"
+      },
+      {
+        "variable": "imgThumb",
+        "file": "assets/31025.png"
+      },
+      {
+        "variable": "imgThumb1",
+        "file": "assets/584a2.png"
+      },
+      {
+        "variable": "imgThumb2",
+        "file": "assets/1a66e.png"
+      },
+      {
+        "variable": "imgThumb3",
+        "file": "assets/ba513.png"
+      },
+      {
+        "variable": "imgThumb4",
+        "file": "assets/2ab99.png"
+      },
+      {
+        "variable": "imgThumb5",
+        "file": "assets/e68da.png"
+      },
+      {
+        "variable": "imgVector10",
+        "file": "assets/a3bdb.svg"
+      },
+      {
+        "variable": "imgGroup1171276821",
+        "file": "assets/426e2.svg"
+      },
+      {
+        "variable": "imgEllipse160",
+        "file": "assets/910ce.svg"
+      },
+      {
+        "variable": "imgEllipse161",
+        "file": "assets/64eed.svg"
+      }
+    ],
+    "home": [
+      {
+        "variable": "imgProperty1Left",
+        "file": "assets/6a0de.svg"
+      },
+      {
+        "variable": "imgProperty1Right",
+        "file": "assets/4cabb.svg"
+      },
+      {
+        "variable": "imgAvatar",
+        "file": "assets/f40ca.png"
+      },
+      {
+        "variable": "imgRectangle1423",
+        "file": "assets/ba7d9.png"
+      },
+      {
+        "variable": "imgRectangle1424",
+        "file": "assets/757f8.png"
+      },
+      {
+        "variable": "imgRectangle1425",
+        "file": "assets/f29a6.png"
+      },
+      {
+        "variable": "imgRectangle1426",
+        "file": "assets/a7dec.png"
+      },
+      {
+        "variable": "imgRectangle1427",
+        "file": "assets/4263e.png"
+      },
+      {
+        "variable": "imgBg",
+        "file": "assets/a1254.png"
+      },
+      {
+        "variable": "imgRectangle23967",
+        "file": "assets/940ae.png"
+      },
+      {
+        "variable": "imgRectangle23991",
+        "file": "assets/c6b7b.png"
+      },
+      {
+        "variable": "imgRectangle23993",
+        "file": "assets/ab338.png"
+      },
+      {
+        "variable": "imgRectangle23994",
+        "file": "assets/5bc03.png"
+      },
+      {
+        "variable": "imgRectangle23995",
+        "file": "assets/392dd.png"
+      },
+      {
+        "variable": "imgRectangle23996",
+        "file": "assets/e6a9d.png"
+      },
+      {
+        "variable": "imgRectangle23997",
+        "file": "assets/88f71.png"
+      },
+      {
+        "variable": "imgVector1698",
+        "file": "assets/87d09.svg"
+      },
+      {
+        "variable": "imgYandexMapsIcon2",
+        "file": "assets/e6e55.svg"
+      },
+      {
+        "variable": "imgGroup1171276815",
+        "file": "assets/4ffd4.svg"
+      },
+      {
+        "variable": "imgStars",
+        "file": "assets/c7680.svg"
+      },
+      {
+        "variable": "img1",
+        "file": "assets/5c850.svg"
+      },
+      {
+        "variable": "imgGroup1171276472",
+        "file": "assets/231bf.svg"
+      },
+      {
+        "variable": "imgGroup1171276471",
+        "file": "assets/918ce.svg"
+      },
+      {
+        "variable": "imgGroup1171276470",
+        "file": "assets/0fb3e.svg"
+      },
+      {
+        "variable": "imgVector32",
+        "file": "assets/f82f4.svg"
+      },
+      {
+        "variable": "imgCheckSquarePressed",
+        "file": "assets/059f8.svg"
+      },
+      {
+        "variable": "imgVector1699",
+        "file": "assets/70b8c.svg"
+      },
+      {
+        "variable": "imgVector1700",
+        "file": "assets/8d5cf.svg"
+      },
+      {
+        "variable": "imgIconDocsChestnyZnak",
+        "file": "assets/eb46e.svg"
+      },
+      {
+        "variable": "imgMaskGroup",
+        "file": "assets/5280e.svg"
+      },
+      {
+        "variable": "imgMaskGroup1",
+        "file": "assets/8bbed.svg"
+      },
+      {
+        "variable": "imgGroup1171276690",
+        "file": "assets/a6b89.svg"
+      },
+      {
+        "variable": "imgGroup1171276691",
+        "file": "assets/fadae.svg"
+      },
+      {
+        "variable": "imgGroup1171276692",
+        "file": "assets/08830.svg"
+      },
+      {
+        "variable": "imgRectangle23966",
+        "file": "assets/a6d03.svg"
+      },
+      {
+        "variable": "imgVector1701",
+        "file": "assets/8601e.svg"
+      },
+      {
+        "variable": "imgUnion",
+        "file": "assets/0ec0e.svg"
+      },
+      {
+        "variable": "imgYandexMapsIcon3",
+        "file": "assets/a795f.svg"
+      },
+      {
+        "variable": "imgBorder",
+        "file": "assets/c4e1a.svg"
+      },
+      {
+        "variable": "imgFrame1948761665",
+        "file": "assets/6fc99.svg"
+      },
+      {
+        "variable": "imgGroup1171276473",
+        "file": "assets/f2cb2.svg"
+      },
+      {
+        "variable": "imgGroup1171276474",
+        "file": "assets/15ff8.svg"
+      },
+      {
+        "variable": "imgGroup1171276475",
+        "file": "assets/f3ef5.svg"
+      },
+      {
+        "variable": "img2",
+        "file": "assets/0589a.svg"
+      },
+      {
+        "variable": "imgAmenity011",
+        "file": "assets/eae05.svg"
+      },
+      {
+        "variable": "imgLaMenteNew011",
+        "file": "assets/8da27.svg"
+      },
+      {
+        "variable": "imgGroup1171276662",
+        "file": "assets/142e8.svg"
+      },
+      {
+        "variable": "imgATqHaM",
+        "file": "assets/82679.svg"
+      },
+      {
+        "variable": "imgCrea",
+        "file": "assets/188c9.svg"
+      },
+      {
+        "variable": "imgVector",
+        "file": "assets/d277a.svg"
+      },
+      {
+        "variable": "imgVector1",
+        "file": "assets/bf772.svg"
+      },
+      {
+        "variable": "imgVector2",
+        "file": "assets/b14e3.svg"
+      },
+      {
+        "variable": "imgVector3",
+        "file": "assets/a1b6d.svg"
+      },
+      {
+        "variable": "imgVector4",
+        "file": "assets/f7960.svg"
+      },
+      {
+        "variable": "imgVector5",
+        "file": "assets/c496c.svg"
+      },
+      {
+        "variable": "imgVector6",
+        "file": "assets/b9d6f.svg"
+      },
+      {
+        "variable": "imgImage664Traced",
+        "file": "assets/efe00.svg"
+      }
+    ],
+    "service": [
+      {
+        "variable": "imgBorders",
+        "file": "assets/4a2a0.svg"
+      },
+      {
+        "variable": "imgFrame1948761665",
+        "file": "assets/c3bb6.svg"
+      },
+      {
+        "variable": "imgWhatsApp",
+        "file": "assets/f1485.svg"
+      },
+      {
+        "variable": "imgGroup1171276471",
+        "file": "assets/7a982.svg"
+      },
+      {
+        "variable": "imgGroup1171276470",
+        "file": "assets/e2452.svg"
+      },
+      {
+        "variable": "img1",
+        "file": "assets/09095.svg"
+      },
+      {
+        "variable": "imgYandexMapsIcon2",
+        "file": "assets/7ca11.svg"
+      },
+      {
+        "variable": "imgRectangle1452",
+        "file": "assets/18903.png"
+      },
+      {
+        "variable": "imgRectangle1438",
+        "file": "assets/9e667.png"
+      },
+      {
+        "variable": "imgThumb",
+        "file": "assets/31025.png"
+      },
+      {
+        "variable": "imgThumb1",
+        "file": "assets/584a2.png"
+      },
+      {
+        "variable": "imgThumb2",
+        "file": "assets/1a66e.png"
+      },
+      {
+        "variable": "imgThumb3",
+        "file": "assets/ba513.png"
+      },
+      {
+        "variable": "imgRectangle1423",
+        "file": "assets/f4d70.png"
+      },
+      {
+        "variable": "imgRectangle1424",
+        "file": "assets/dbfde.png"
+      },
+      {
+        "variable": "imgVector",
+        "file": "assets/6c20e.svg"
+      },
+      {
+        "variable": "imgGroup1171276739",
+        "file": "assets/64d61.svg"
+      },
+      {
+        "variable": "imgGroup1171276740",
+        "file": "assets/1ebd3.svg"
+      },
+      {
+        "variable": "imgCheck",
+        "file": "assets/e084e.svg"
+      },
+      {
+        "variable": "img2",
+        "file": "assets/5c850.svg"
+      },
+      {
+        "variable": "imgGroup1171276472",
+        "file": "assets/231bf.svg"
+      },
+      {
+        "variable": "imgGroup1171276473",
+        "file": "assets/918ce.svg"
+      },
+      {
+        "variable": "imgGroup1171276474",
+        "file": "assets/0fb3e.svg"
+      },
+      {
+        "variable": "imgVector32",
+        "file": "assets/f82f4.svg"
+      },
+      {
+        "variable": "imgCheckSquarePressed",
+        "file": "assets/059f8.svg"
+      },
+      {
+        "variable": "imgEllipse160",
+        "file": "assets/86d98.svg"
+      },
+      {
+        "variable": "imgVector1",
+        "file": "assets/f1fdf.svg"
+      },
+      {
+        "variable": "imgVector1698",
+        "file": "assets/70b8c.svg"
+      }
+    ],
+    "injections": [
+      {
+        "variable": "imgYandexMapsIcon2",
+        "file": "assets/a795f.svg"
+      },
+      {
+        "variable": "imgBorder",
+        "file": "assets/c4e1a.svg"
+      },
+      {
+        "variable": "imgFrame1948761665",
+        "file": "assets/6fc99.svg"
+      },
+      {
+        "variable": "imgGroup1171276472",
+        "file": "assets/f2cb2.svg"
+      },
+      {
+        "variable": "imgGroup1171276471",
+        "file": "assets/15ff8.svg"
+      },
+      {
+        "variable": "imgGroup1171276470",
+        "file": "assets/f3ef5.svg"
+      },
+      {
+        "variable": "img1",
+        "file": "assets/0589a.svg"
+      },
+      {
+        "variable": "imgThumb",
+        "file": "assets/2ab99.png"
+      },
+      {
+        "variable": "imgThumb1",
+        "file": "assets/e68da.png"
+      },
+      {
+        "variable": "imgRectangle23996",
+        "file": "assets/18903.png"
+      },
+      {
+        "variable": "imgThumb2",
+        "file": "assets/06724.png"
+      },
+      {
+        "variable": "imgThumb3",
+        "file": "assets/32ca8.png"
+      },
+      {
+        "variable": "imgThumb4",
+        "file": "assets/23608.png"
+      },
+      {
+        "variable": "imgThumb5",
+        "file": "assets/56cc3.png"
+      },
+      {
+        "variable": "imgThumb6",
+        "file": "assets/6dba4.png"
+      },
+      {
+        "variable": "imgVector1698",
+        "file": "assets/5d1b4.svg"
+      },
+      {
+        "variable": "imgVector10",
+        "file": "assets/a3bdb.svg"
+      },
+      {
+        "variable": "imgEllipse160",
+        "file": "assets/3cb7d.svg"
+      },
+      {
+        "variable": "imgEllipse161",
+        "file": "assets/64eed.svg"
+      },
+      {
+        "variable": "imgEllipse162",
+        "file": "assets/910ce.svg"
+      },
+      {
+        "variable": "imgUnion",
+        "file": "assets/2b44e.svg"
+      },
+      {
+        "variable": "img2",
+        "file": "assets/5c850.svg"
+      },
+      {
+        "variable": "imgGroup1171276473",
+        "file": "assets/231bf.svg"
+      },
+      {
+        "variable": "imgGroup1171276474",
+        "file": "assets/918ce.svg"
+      },
+      {
+        "variable": "imgGroup1171276475",
+        "file": "assets/0fb3e.svg"
+      },
+      {
+        "variable": "imgVector32",
+        "file": "assets/f82f4.svg"
+      },
+      {
+        "variable": "imgCheckSquarePressed",
+        "file": "assets/059f8.svg"
+      }
+    ]
+  }
+}
