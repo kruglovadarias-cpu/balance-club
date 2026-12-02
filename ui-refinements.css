@@ -116,3 +116,40 @@
 /* Preserve the supplied logo’s native 149:50 proportions in both placements. */
 .header-logo img,.footer-logo img{width:100%;height:auto}
 @media(max-width:560px){.header-top{grid-template-columns:minmax(0,1fr) auto auto}.header-logo{max-width:100%}}
+
+/* Shared compact header across every page. */
+body .header.site-header .header-top{height:68px;grid-template-columns:1fr 120px 1fr}
+body .header.site-header .header-logo{width:120px;height:40px}
+body .header.site-header .header-logo img{width:auto;height:auto;max-width:100%;max-height:100%}
+body .header.site-header .header-address{font-size:12px;max-width:270px}
+body .header.site-header .header-contact{gap:14px;font-size:11px}
+body .header.site-header .header-contact .phone{font-size:14px;margin-bottom:4px}
+body .header.site-header .header-contact .button{height:35px;min-height:35px;padding:9px 14px;font-size:12px;border-radius:6px}
+body .header.site-header .header-bottom{height:38px;min-height:0}
+body .header.site-header nav{font-size:12px;gap:24px}
+body .header.site-header .header-socials img{width:23px;height:23px}
+body .header.site-header .search-toggle{font-size:12px;gap:7px}
+body .header.site-header-light{color:#fff;background:transparent}
+body .header.site-header-light .header-logo img,body .header.site-header-light .header-socials img,body .header.site-header-light .location-icon,body .header.site-header-light .search-toggle img{filter:none}
+body .header.site-header-light .button-header{background:#fff;color:#83847c;border:0}
+body .header.site-header-dark{color:#2d2d2d;background:#fff}
+body .header.site-header-dark .header-logo img,body .header.site-header-dark .header-socials img,body .header.site-header-dark .location-icon,body .header.site-header-dark .search-toggle img{filter:brightness(0)}
+body .header.site-header-dark .button-header{background:#2d2d2d;color:#fff;border:0}
+body .header.site-header-dark .header-bottom:before,body .header.site-header-dark .header-bottom:after{background:#2d2d2d33}
+body .header.site-header .menu-toggle{color:inherit}
+@media(max-width:1100px) and (min-width:851px){body .header.site-header nav{gap:14px;font-size:11px}}
+@media(max-width:850px){body .header.site-header .header-top{grid-template-columns:1fr auto}body .header.site-header .header-logo{grid-column:1}body .header.site-header .header-contact{grid-column:2}body .header.site-header nav{gap:12px}}
+@media(max-width:560px){
+ body .header.site-header .header-top{height:64px;grid-template-columns:minmax(0,1fr) auto auto}
+ body .header.site-header .header-logo{width:100px;height:34px}
+ body .header.site-header .header-contact .button{font-size:11px;padding:8px 10px;height:32px;min-height:32px}
+ body .header.site-header .header-bottom{height:0;min-height:0}
+ body .header.site-header nav{font-size:16px;gap:20px;color:#fff}
+ body .header.site-header .header-socials{display:none}
+}
+/* Large section titles use the same responsive scale as the price list. */
+.inner-page{--section-title-size:clamp(64px,8.4722vw,135px)}
+body.inner-page .page-title.page-title,body.inner-page .catalog-hero-rest h1{font-size:var(--section-title-size)}
+@media(min-width:1600px){.inner-page{--section-title-size:135px}}
+@media(max-width:850px){.inner-page{--section-title-size:70px}}
+@media(max-width:560px){.inner-page{--section-title-size:clamp(40px,11vw,62px)}}
