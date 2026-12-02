@@ -152,3 +152,9 @@ body .header.site-header .menu-toggle{color:inherit}
 body.inner-page .page-title.page-title,body.inner-page .catalog-hero-rest h1{font-size:var(--section-title-size)}
 @media(max-width:850px){.inner-page{--section-title-size:70px}}
 @media(max-width:560px){.inner-page{--section-title-size:clamp(40px,11vw,62px)}}
+
+/* Two-tone logo and red hover on underlined links over light surfaces. */
+.brand-logo-svg{display:block;width:100%;height:100%;color:#fff}
+body .header.site-header-dark .brand-logo-svg{color:#2d2d2d}
+body .light-underline-hover:hover,body .light-underline-hover:focus-visible{color:#a34f45!important;text-decoration-color:#a34f45!important}
+body .light-underline-hover:hover::after,body .light-underline-hover:focus-visible::after,body .light-underline-hover:hover::before,body .light-underline-hover:focus-visible::before{background-color:currentColor!important;border-color:currentColor!important}

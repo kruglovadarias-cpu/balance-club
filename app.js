@@ -36,3 +36,30 @@ document.querySelectorAll('.document-links .text-button, .underline-replay').for
   link.addEventListener('focus', redraw);
   link.addEventListener('animationend', () => link.classList.remove('is-underlining'));
 });
+
+// Keep underline motion; tint only links with dark text on light surfaces.
+(() => {
+ const prepare = event => {
+  const link = event.target.closest('a,button');
+  if (!link || link.classList.contains('button')) return;
+  link.classList.remove('light-underline-hover');
+  const style = getComputedStyle(link);
+  const rgb = style.color.match(/[\d.]+/g)?.map(Number);
+  const line = ['::after','::before'].some(pseudo => {
+   const s = getComputedStyle(link,pseudo);
+   return s.content !== 'none' && s.content !== 'normal' && parseFloat(s.height) <= 3 && parseFloat(s.height) > 0;
+  });
+  if (!style.textDecorationLine.includes('underline') && !line) return;
+  if (!rgb || .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2] > 190) return;
+  for(let node=link;node;node=node.parentElement){
+   const bg=getComputedStyle(node).backgroundColor.match(/[\d.]+/g)?.map(Number);
+   if(bg && (bg.length<4 || bg[3]>.9)){
+    if(.2126*bg[0]+.7152*bg[1]+.0722*bg[2]<190) return;
+    break;
+   }
+  }
+  link.classList.add('light-underline-hover');
+ };
+ document.addEventListener('pointerover',prepare);
+ document.addEventListener('focusin',prepare);
+})();
