@@ -147,9 +147,8 @@ body .header.site-header .menu-toggle{color:inherit}
  body .header.site-header nav{font-size:16px;gap:20px;color:#fff}
  body .header.site-header .header-socials{display:none}
 }
-/* Large section titles use the same responsive scale as the price list. */
-.inner-page{--section-title-size:clamp(64px,8.4722vw,135px)}
+/* Fixed desktop section titles; smaller screens retain their responsive scale. */
+.inner-page{--section-title-size:92px}
 body.inner-page .page-title.page-title,body.inner-page .catalog-hero-rest h1{font-size:var(--section-title-size)}
-@media(min-width:1600px){.inner-page{--section-title-size:135px}}
 @media(max-width:850px){.inner-page{--section-title-size:70px}}
 @media(max-width:560px){.inner-page{--section-title-size:clamp(40px,11vw,62px)}}
