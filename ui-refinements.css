@@ -182,3 +182,5 @@ body .header.site-header .button-header:hover::before,body .header.site-header .
 /* White navigation stays white over photography. */
 body .header.site-header-light nav a:hover,body .header.site-header-light nav a:focus-visible{color:#fff!important}
 body .header.site-header-light nav a::after{background:#fff}
+/* Logos over photography are entirely white, including the central A. */
+body .header.site-header-light .brand-logo-svg path{fill:#fff}
