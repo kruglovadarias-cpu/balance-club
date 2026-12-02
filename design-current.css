@@ -66,3 +66,8 @@
 
 @media(max-width:560px){.home-current .brand-track{animation-duration:38s}}
 @media(prefers-reduced-motion:reduce){.home-current .brand-track{animation:none;will-change:auto}}
+
+.home-current .certificate-link{position:relative;display:inline-block;width:max-content;max-width:100%;padding-bottom:.15em;text-decoration:none}
+.home-current .certificate-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(1);transform-origin:left center}
+.home-current .certificate-link.is-underlining::after{animation:underline-redraw .45s linear both}
+@media(prefers-reduced-motion:reduce){.home-current .certificate-link.is-underlining::after{animation:none}}

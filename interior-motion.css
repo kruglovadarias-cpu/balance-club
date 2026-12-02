@@ -91,3 +91,9 @@
 .home-current .is-animated .display-title{top:auto;bottom:-.12em}
 .home-current .is-animated .interior-gallery{height:100%;margin:0}
 .home-current .is-animated .gallery-track{height:auto;margin-left:0;width:100%;max-width:none}
+
+/* Replay the same underline used by the document links on the homepage. */
+.home-current .interior-visit .interior-contract{position:relative;text-decoration:none}
+.home-current .interior-contract::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform-origin:left center;transform:scaleX(1)}
+.home-current .interior-contract.is-underlining::after{animation:underline-redraw .45s linear both}
+@media(prefers-reduced-motion:reduce){.home-current .interior-contract.is-underlining::after{animation:none}}

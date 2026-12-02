@@ -2,7 +2,7 @@
 (() => {
  const $ = (q, root=document) => root.querySelector(q);
  const $$ = (q, root=document) => [...root.querySelectorAll(q)];
- $$('.catalog-goal-panel .goal-options a').forEach(link=>{
+ $$('.catalog-goal-panel .goal-options a, .interior-contract, .certificate-link').forEach(link=>{
   const redraw=()=>{link.classList.remove('is-underlining');void link.offsetWidth;link.classList.add('is-underlining');};
   link.addEventListener('pointerenter',redraw);link.addEventListener('focus',redraw);
   link.addEventListener('animationend',()=>link.classList.remove('is-underlining'));
