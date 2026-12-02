@@ -49,3 +49,20 @@ html:has(body.inner-page){scroll-behavior:auto!important}
 
 /* Discounted current prices match the promotion detail page. */
 .page-prices .price-group td:has(del){color:#a34f45}
+
+/* Promotion result block — Figma 1099:12545, only the requested banner. */
+.page-offer .promotion-results{position:relative;height:633px;margin-top:80px;overflow:hidden;color:#fff;isolation:isolate}
+.promotion-results-image,.promotion-results-shade{position:absolute;inset:0;pointer-events:none}
+.promotion-results-image img{position:absolute;left:0;top:-60.09%;width:100%;height:290.6%;max-width:none;object-fit:fill}
+.promotion-results-shade{background:rgba(0,0,0,.35)}
+.promotion-results-line{position:absolute;left:calc(50% + 5px);top:-121px;width:750px;height:1px;max-width:none;transform:rotate(90deg);transform-origin:0 0;pointer-events:none}
+.page-offer .promotion-results h2{position:absolute;top:43px;left:var(--margin);margin:0;font-size:52px;line-height:1;font-weight:500;letter-spacing:-1.56px;text-transform:uppercase}
+.promotion-results-points{position:absolute;top:439px;left:var(--margin);right:var(--margin);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.promotion-results-points p{margin:0;font-size:20px;line-height:1.2;font-weight:500}
+.promotion-results-points p:nth-child(2){padding-left:0}
+.promotion-results-points p:nth-child(3){padding-left:37px}
+.promotion-results-points p:last-child{justify-self:end;width:148px}
+.promotion-results-wordmark{position:absolute;left:-29px;top:535px;margin:0;font-size:122px;line-height:1;font-weight:500;letter-spacing:-1.22px;text-transform:uppercase;white-space:nowrap}
+@media(min-width:1441px){.page-offer .promotion-results{height:43.9583vw}.promotion-results-points{top:30.4861vw}.promotion-results-wordmark{top:37.1528vw;font-size:8.4722vw}}
+@media(max-width:850px){.promotion-results-points p{font-size:16px}.promotion-results-points p:nth-child(2),.promotion-results-points p:nth-child(3){padding-left:12px}.promotion-results-points p:last-child{width:auto}.promotion-results-wordmark{font-size:100px}}
+@media(max-width:560px){.page-offer .promotion-results{height:620px;margin-top:56px}.page-offer .promotion-results h2{top:32px;font-size:32px;letter-spacing:-.96px}.promotion-results-image img{width:100%;height:100%;top:0;object-fit:cover;object-position:center}.promotion-results-points{top:auto;bottom:100px;grid-template-columns:1fr 1fr;gap:24px 20px}.promotion-results-points p{font-size:14px}.promotion-results-points p:nth-child(2),.promotion-results-points p:nth-child(3){padding-left:0}.promotion-results-points p:last-child{justify-self:start}.promotion-results-wordmark{top:auto;bottom:-8px;left:-12px;font-size:64px;letter-spacing:-.64px}.promotion-results-line{top:0}}
