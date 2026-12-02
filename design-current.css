@@ -71,3 +71,9 @@
 .home-current .certificate-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(1);transform-origin:left center}
 .home-current .certificate-link.is-underlining::after{animation:underline-redraw .45s linear both}
 @media(prefers-reduced-motion:reduce){.home-current .certificate-link.is-underlining::after{animation:none}}
+
+/* Exact Figma arrow, revealed only when the section link is used. */
+.design-current.page-service .content-section>.section-back-link{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%}
+.section-back-arrow{display:flex;align-items:center;justify-content:center;width:10px;height:8px;flex:none;opacity:0}
+.section-back-arrow img{width:8px;height:10px;max-width:none;transform:rotate(-90deg)}
+.section-back-link:hover .section-back-arrow,.section-back-link:focus-visible .section-back-arrow{opacity:1}
