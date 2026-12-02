@@ -166,3 +166,19 @@ body .back-link:hover,body .back-link:focus-visible{color:#a34f45!important}
 body .footer{background:#2d2d2d!important}
 body:not(.home-current) .header.site-header nav a[aria-current=page]{text-decoration:none}
 body:not(.home-current) .header.site-header nav a:hover{ text-decoration:underline;text-underline-offset:5px}
+/* Navigation: red text and a line drawn from left to right on hover. */
+body .header.site-header nav a{position:relative;text-decoration:none!important}
+body .header.site-header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:#a34f45;transform:scaleX(0);transform-origin:left center;transition:transform .35s ease}
+body .header.site-header nav a:hover,body .header.site-header nav a:focus-visible{color:#a34f45!important}
+body .header.site-header nav a:hover::after,body .header.site-header nav a:focus-visible::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){body .header.site-header nav a::after{transition:none}}
+/* Header booking button: the fill slides down, leaving its outline. */
+body .header.site-header .button-header{--header-button-fill:#2d2d2d;position:relative;isolation:isolate;overflow:hidden;background:transparent;border:1px solid var(--header-button-fill);transition:color .3s ease}
+body .header.site-header-light .button-header{--header-button-fill:#fff}
+body .header.site-header .button-header::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--header-button-fill);border-radius:inherit;transform:translateY(0);transition:transform .3s ease}
+body .header.site-header .button-header:hover,body .header.site-header .button-header:focus-visible{background:transparent;color:var(--header-button-fill)}
+body .header.site-header .button-header:hover::before,body .header.site-header .button-header:focus-visible::before{transform:translateY(102%)}
+@media(prefers-reduced-motion:reduce){body .header.site-header .button-header,body .header.site-header .button-header::before{transition:none}}
+/* White navigation stays white over photography. */
+body .header.site-header-light nav a:hover,body .header.site-header-light nav a:focus-visible{color:#fff!important}
+body .header.site-header-light nav a::after{background:#fff}
