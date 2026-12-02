@@ -158,3 +158,11 @@ body.inner-page .page-title.page-title,body.inner-page .catalog-hero-rest h1{fon
 body .header.site-header-dark .brand-logo-svg{color:#2d2d2d}
 body .light-underline-hover:hover,body .light-underline-hover:focus-visible{color:#a34f45!important;text-decoration-color:#a34f45!important}
 body .light-underline-hover:hover::after,body .light-underline-hover:focus-visible::after,body .light-underline-hover:hover::before,body .light-underline-hover:focus-visible::before{background-color:currentColor!important;border-color:currentColor!important}
+
+/* Visible back arrows share their link's hover colour. */
+body .back-link:hover,body .back-link:focus-visible{color:#a34f45!important}
+.back-arrow{display:inline-flex;align-items:center;justify-content:center;width:10px;height:8px;vertical-align:middle;flex:none;margin-right:4px}
+.back-arrow svg{display:block;width:8px;height:10px;transform:rotate(-90deg)}
+body .footer{background:#2d2d2d!important}
+body:not(.home-current) .header.site-header nav a[aria-current=page]{text-decoration:none}
+body:not(.home-current) .header.site-header nav a:hover{ text-decoration:underline;text-underline-offset:5px}
