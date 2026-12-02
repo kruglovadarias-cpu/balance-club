@@ -112,7 +112,7 @@ if (balanceWordmark && brandTrack) {
     balanceTrack.replaceChildren(group);
     do {
       const word = document.createElement('span');
-      word.textContent = 'Баланс';
+      word.textContent = balanceWordmark.dataset.word || 'Баланс';
       group.append(word);
     } while (group.getBoundingClientRect().width < window.innerWidth);
     balanceTrack.append(group.cloneNode(true));
