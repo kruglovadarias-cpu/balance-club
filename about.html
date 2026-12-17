@@ -8,6 +8,45 @@
   <link rel="preload" href="assets/fonts/Involve-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/about-hero-18903.png" as="image"><script src="app.js?v=20261202-red" defer></script><script src="sliders.js?v=cf1e7d325ac0" defer></script>
   <link rel="stylesheet" href="about.css?v=b7ebfcbe28c7">
+  <script defer src="assets/gsap-3.13.0.min.js"></script>
+  <script defer src="assets/SplitText-3.13.0.min.js"></script>
+  <style>
+    @keyframes about-fade { from { opacity:0 } }
+    @keyframes about-focus { from { opacity:1 } to { opacity:0 } }
+    @keyframes about-line { from { opacity:0; translate:0 40%; filter:blur(4px) } }
+    @media (prefers-reduced-motion:no-preference) {
+      .about-hero-background::after {
+        content:""; position:absolute; inset:0; pointer-events:none;
+        background:rgba(20,23,25,.04); opacity:0;
+        -webkit-backdrop-filter:blur(33.7px); backdrop-filter:blur(33.7px);
+        animation:about-focus 1.8s ease-in-out .05s backwards;
+      }
+      .about-hero .header, .about-hero .breadcrumbs {animation:about-fade .7s ease-in-out .1s backwards}
+      .about-hero .about-title-line {animation:about-line .5s ease-out .2s backwards}
+      .about-title-line:nth-child(2) {animation-delay:.3s}
+      .about-title-line:nth-child(3) {animation-delay:.4s}
+      .about-title-line:nth-child(4) {animation-delay:.5s}
+      .about-title-line:nth-child(5) {animation-delay:.6s}
+      .about-title-line:nth-child(6) {animation-delay:.7s}
+      .about-title-line:nth-child(7) {animation-delay:.8s}
+      .about-hero .hero-values p {
+        animation:about-line .5s ease-out calc(1.2s + var(--step,0) * 1.4s) backwards;
+      }
+      .hero-values .value-natural {--step:0}
+      .hero-values .value-skin {--step:1}
+      .hero-values .value-nails {--step:2}
+      .hero-values .value-face {--step:3}
+      .hero-values .value-energy {--step:4}
+      .hero-values .value-body {--step:5}
+      .about-hero .hero-values .dot {animation:about-fade .6s ease-out 1s backwards}
+    }
+    @media (max-width:560px), (max-height:500px) {
+      .hero-values .value-skin {--step:0}
+      .hero-values .value-natural {--step:1}
+      .hero-values .value-energy {--step:2}
+      .hero-values .value-nails {--step:4}
+    }
+  </style>
 </head>
 <body class="about-page">
 <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -71,4 +110,74 @@
 <div class="footer-bottom"><div class="footer-address"><h2>Адрес:</h2><p>Москва, пр. Вернадского, 95,<br>корп. 4, м. «Юго-Западная»</p><h2>Режим работы:</h2><p>пн–вс, 9:00–21:00</p><button class="button button-white" data-contact>Запись на приём</button><button class="text-button underlined" data-contact>Заказать обратный звонок</button></div><div class="footer-social"><p>Присоединяйтесь<br>к нам в социальных сетях:</p><div class="socials"><a href="tel:+79264790550" aria-label="Позвонить"><img src="assets/4c516.svg" width="37" height="37" alt=""></a><a href="https://wa.me/79264790550" aria-label="WhatsApp"><img src="assets/fe497.svg" width="37" height="37" alt=""></a><a href="mailto:balanceclub@bk.ru" aria-label="Написать центру"><img src="assets/63f53.svg" width="37" height="37" alt=""></a><a href="#contacts" aria-label="Контакты центра"><img src="assets/90b2a.svg" width="37" height="37" alt=""></a></div></div><div class="footer-info"><h2>Инфо</h2><button class="text-button" data-document="Помощь">Помощь</button><button class="text-button" data-document="Лицензии и документы">Лицензии и документы</button><button class="text-button" data-document="Часто задаваемые вопросы">Часто задаваемые вопросы</button><div class="legal-links"><button class="text-button" data-document="Юридическая информация">Юридическая информация</button><button class="text-button" data-document="Политика конфиденциальности">Политика конфиденциальности</button><button class="text-button" data-document="Договор оферты">Договор оферты</button><button class="text-button" data-document="Согласие на рассылку">Согласие на рассылку</button></div></div><div class="newsletter"><h2>Подписаться на новости</h2><p>Будьте в курсе событий!</p><form id="newsletter"><label class="sr-only" for="newsletter-email">Ваш email</label><input id="newsletter-email" type="email" name="email" placeholder="Введите email" autocomplete="email" required><label class="consent"><input type="checkbox" required><a href="consent.html">Я соглашаюсь на обработку персональных данных</a></label><button class="button button-white" type="submit">Подписаться</button><p class="form-status" role="status"></p></form></div></div><div class="footer-line"><p>© Баланс клаб 2026. Все права защищены.</p><span>Дизайн: @design_sinta</span></div></div></footer>
 <dialog id="contact-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Закрыть окно">×</button><h2 id="dialog-title">Запись на консультацию</h2><p id="dialog-description">Администратор поможет выбрать специалиста и удобное время.</p><div class="dialog-actions"><a class="button button-dark" href="tel:+79264790550">Позвонить +7 (926) 479-05-50</a><a class="button button-outline-dark" href="https://wa.me/79264790550">Написать в WhatsApp</a><a href="mailto:balanceclub@bk.ru">balanceclub@bk.ru</a></div><p class="dialog-hours">Пн–вс, 9:00–21:00</p></dialog>
 <dialog id="search-dialog" aria-labelledby="search-title"><button class="dialog-close" aria-label="Закрыть поиск">×</button><h2 id="search-title">Поиск по странице</h2><form id="search-form"><label class="sr-only" for="search-input">Что ищем?</label><input id="search-input" type="search" placeholder="Услуга или раздел" required><button class="button button-dark">Найти</button></form><p id="search-status" role="status"></p></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || !window.gsap || !window.SplitText || !window.IntersectionObserver) return;
+
+  const targets = document.querySelectorAll(
+    'main h2, .standards-content :is(h3,p), .personal-copy :is(h3,p), ' +
+    '.about-documents :is(h3,p), .space-heading p, .consultation p, .gift-price, ' +
+    'main .button, main .text-button, main .map-link, .gallery-next, .personal-photo, .gallery-track, .team-track img'
+  );
+  const active = new Map();
+  const pending = new Set(targets);
+  const reveal = element => {
+    if (!pending.delete(element)) return;
+    observer.unobserve(element);
+    element.style.removeProperty('opacity');
+    if (element.matches(':focus, button:hover, a:hover') || reduced.matches) return;
+
+    const photo = element.matches('.personal-photo, .gallery-track, .team-track img');
+    const text = element.matches('h2,h3,p');
+    const split = text ? SplitText.create(element, {type:'lines', aria:'auto'}) : null;
+    const nodes = split ? split.lines : [element];
+    const context = gsap.context(() => {
+      gsap.from(nodes, {
+        opacity:0, yPercent:text ? 40 : 0, y:text || photo ? 0 : 10,
+        filter:text ? 'blur(4px)' : photo ? 'blur(12px)' : 'none',
+        duration:text ? .5 : photo ? 1.2 : .35, stagger:.1, ease:'power1.out',
+        onComplete:() => active.get(element)?.()
+      });
+    });
+    active.set(element, () => {
+      active.delete(element);
+      context.revert();
+      split?.revert();
+    });
+  };
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
+  }, {rootMargin:'0px 0px -12% 0px'});
+  for (const element of targets) {
+    if (element.getBoundingClientRect().top < 0) {
+      pending.delete(element);
+      continue;
+    }
+    element.style.opacity = '0';
+    observer.observe(element);
+  }
+  function finish(event) {
+    const el = event.target.closest('button,a');
+    if (!el) return;
+    if (pending.has(el)) reveal(el);
+    active.get(el)?.();
+  }
+  document.addEventListener('focusin', finish);
+  document.addEventListener('pointerover', finish);
+  let width = innerWidth;
+  window.addEventListener('resize', () => {
+    if (width === innerWidth) return;
+    width = innerWidth;
+    active.forEach(done => done());
+  });
+  reduced.addEventListener('change', () => {
+    if (!reduced.matches) return;
+    observer.disconnect();
+    pending.forEach(el => el.style.removeProperty('opacity'));
+    pending.clear();
+    active.forEach(done => done());
+  });
+});
+</script>
 </body></html>
