@@ -101,8 +101,8 @@ const brandTrack = document.querySelector('.brand-track');
 });
 
 
-// Locked to the approved About ribbon speed; loop length differs on the homepage.
-if (document.body.classList.contains('home-current') && brandTrack) {
+// Locked to the approved About ribbon speed; shared homepage logos use a longer loop on both pages.
+if (document.body.matches('.home-current,.about-page') && brandTrack) {
   const syncHomeBrandSpeed = () => {
     const style = getComputedStyle(brandTrack);
     const zoom = parseFloat(style.zoom) || 1;

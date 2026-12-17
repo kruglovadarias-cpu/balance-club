@@ -82,9 +82,9 @@
 @media(min-width:851px){.hero-offer{bottom:85px}}
 
 /* Continuous partner ribbon, using the same six source logos. */
-.brand-track{--brand-start:-365.798px;animation:brand-ribbon 50s linear infinite;will-change:transform}
+.brand-track{--brand-start:-365.798px;animation:brand-ribbon var(--brand-duration,50s) linear infinite;will-change:transform}
 @keyframes brand-ribbon{from{transform:translateX(var(--brand-start))}to{transform:translateX(calc(var(--brand-start) - 50% - var(--brand-gap) / 2))}}
-@media(max-width:560px){.brand-track{--brand-start:-20px;animation-duration:38s}}
+@media(max-width:560px){.brand-track{--brand-start:-20px;animation-duration:var(--brand-duration,38s)}}
 @media(prefers-reduced-motion:reduce){.brand-track{animation:none;will-change:auto}}
 /* Source frame: title begins at y=652 within the 750px photograph. */
 .display-title{top:calc(100% - .8032787em);bottom:auto}
@@ -168,10 +168,10 @@ body:not(.home-current) .header.site-header nav a[aria-current=page]{text-decora
 body:not(.home-current) .header.site-header nav a:hover{ text-decoration:underline;text-underline-offset:5px}
 /* Navigation: red text and a line drawn from left to right on hover. */
 body .header.site-header nav a{position:relative;text-decoration:none!important}
-body .header.site-header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:#a34f45;transform:scaleX(0);transform-origin:left center;transition:transform .35s ease}
+body .header.site-header nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#a34f45;transform:scaleX(0);transform-origin:left center}
 body .header.site-header nav a:hover,body .header.site-header nav a:focus-visible{color:#a34f45!important}
-body .header.site-header nav a:hover::after,body .header.site-header nav a:focus-visible::after{transform:scaleX(1)}
-@media(prefers-reduced-motion:reduce){body .header.site-header nav a::after{transition:none}}
+body .header.site-header nav a:hover::after,body .header.site-header nav a:focus-visible::after{transform:scaleX(1);animation:underline-redraw .45s linear both!important}
+@media(prefers-reduced-motion:reduce){body .header.site-header nav a::after{transition:none;animation:none!important}}
 /* Header booking button: the fill slides down, leaving its outline. */
 body .header.site-header .button-header{--header-button-fill:#2d2d2d;position:relative;isolation:isolate;overflow:hidden;background:transparent;border:1px solid var(--header-button-fill);transition:color .3s ease}
 body .header.site-header-light .button-header{--header-button-fill:#fff}
@@ -184,3 +184,6 @@ body .header.site-header-light nav a:hover,body .header.site-header-light nav a:
 body .header.site-header-light nav a::after{background:#fff}
 /* Logos over photography are entirely white, including the central A. */
 body .header.site-header-light .brand-logo-svg path{fill:#fff}
+
+/* Approved ribbon: homepage logos, About speed. Shared by both pages. */
+:is(.home-current,.about-page) .brand-slot{flex-basis:349.346px}:is(.home-current,.about-page) .brand-slot:nth-child(7n+3),:is(.home-current,.about-page) .brand-slot:nth-child(7n+7){flex-basis:350.949px}:is(.home-current,.about-page) .brand-slot>img{left:auto;top:auto}:is(.home-current,.about-page) .brand-slot:nth-child(7n+1)>img{left:4.87px;top:67.31px}:is(.home-current,.about-page) .brand-slot:nth-child(7n+2)>img{left:47.27px;top:69.26px}:is(.home-current,.about-page) .brand-slot:nth-child(7n+3)>img{left:89.4px;top:62.36px}:is(.home-current,.about-page) .brand-slot:nth-child(7n+4)>img{left:110px;top:60px}:is(.home-current,.about-page) .brand-slot:nth-child(7n+5)>img{left:104.72px;top:60.2px}:is(.home-current,.about-page) .brand-slot:nth-child(7n+6) .brand-amenity{position:absolute;left:65.86px;top:67.22px;width:218.61px;height:39.504px;overflow:hidden}:is(.home-current,.about-page) .brand-slot:nth-child(7n+7)>img{left:94px;top:63px}
