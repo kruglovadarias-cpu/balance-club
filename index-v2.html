@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta name="robots" content="noindex"/>
+<title>Вариант 2 · Balance Club — центр косметологии и ухода за лицом и телом</title>
+<meta content="Красота в балансе с заботой о здоровье. Косметология, уход за лицом и телом, волосы, маникюр и педикюр. Москва, проспект Вернадского, 95, корпус 4." name="description"/>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('home-motion-pending');window.__balanceEntranceTimer=setTimeout(function(){document.documentElement.classList.remove('home-motion-pending');window.__balanceEntranceExpired=true;},3000);}</script>
+<meta content="#66717d" name="theme-color"/><link href="styles.css?v=0a5f0d0354f8" rel="stylesheet"/><link href="ui-refinements.css?v=7b27f9fbeec6" rel="stylesheet"/>
+<link as="font" crossorigin="" href="assets/fonts/Involve-Regular.ttf" rel="preload" type="font/ttf"/>
+<link as="image" href="assets/a1254.png" rel="preload"/><script defer="" src="sliders.js?v=cf1e7d325ac0"></script>
+<link href="design-current.css?v=f8907964227b" rel="stylesheet"/><script defer="" src="design-current.js?v=20261202-underline"></script>
+<link rel="stylesheet" href="home-motion.css?v=20261201"/>
+<link rel="stylesheet" href="interior-motion.css?v=20261202-underline"/>
+<script src="assets/gsap-3.13.0.min.js" defer></script>
+<script src="assets/ScrollTrigger-3.13.0.min.js" defer></script>
+<script src="assets/SplitText-3.13.0.min.js" defer></script>
+
+<script src="home-motion.js?v=20261201" defer></script>
+<style>
+.home-current .service-card {flex-direction:column; min-width:0}
+.service-info {display:flex; flex:1; flex-direction:column; gap:8px; position:relative}
+.service-info h3 {padding-right:26px; line-height:1.2}
+.service-info svg {position:absolute; right:0; top:2px; color:var(--secondary); transition:transform .25s}
+.service-description {color:var(--secondary); font-size:16px; line-height:1.35}
+.service-price {margin-top:auto; padding-top:6px; font-size:18px; font-weight:500; color:var(--text)}
+.home-current .service-hover {justify-content:flex-end}
+.home-current .brands {padding-bottom:64px}
+@media(max-width:560px){
+  .service-description {font-size:14px}
+  .service-price {font-size:16px}
+  .home-current .brands {padding-bottom:32px}
+}
+@media(max-width:385px){
+  .home-current .service-card {flex-basis:max(78vw,272px)}
+  .home-current .service-image {height:max(96vw,334px)}
+  .service-description {font-size:13px}
+  .home-current .service-card h3 {font-size:16px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .service-card:hover .service-info svg {transform:translate(2px,-2px)}
+}
+@media(hover:none){.home-current .service-hover {display:none}}
+</style>
+</head>
+<body class="design-current home-current">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<section aria-labelledby="hero-title" class="hero" id="home">
+<div aria-hidden="true" class="hero-picture"><img alt="" fetchpriority="high" src="assets/a1254.png"/><div aria-hidden="true" class="hero-entry-blur"></div></div><div class="hero-shade"></div>
+<header class="header site-header site-header-light">
+<div class="header-top container">
+<div class="header-address"><a href="contacts.html"><img alt="" class="location-icon" height="20" src="assets/a795f.svg" width="20"/>Москва, пр. Вернадского, 95, корп. 4,<br/>м. «Юго-Западная»</a></div>
+<a aria-label="Balance Club — на главную" class="header-logo" href="index.html" aria-current="page"><svg class="brand-logo-svg" viewBox="0 0 149 49.3426" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g>
+<path d="M14.3872 16.0265C14.3872 18.0718 13.6912 19.7116 12.2904 20.9547C10.9512 22.1273 9.24202 22.7179 7.16278 22.7179H0V0.342622H5.70027C7.45352 0.342622 8.87198 0.836324 9.95565 1.82373C11.0922 2.8464 11.656 4.22171 11.656 5.94967C11.656 7.67763 10.7398 8.85018 8.90722 9.64363C10.4755 9.64363 11.7882 10.3313 12.8631 11.7066C13.8762 12.9849 14.3784 14.422 14.3784 16.0265H14.3872ZM9.52395 5.94967C9.52395 3.63985 8.28169 2.48494 5.79718 2.48494H2.14091V9.37914H5.96458C6.99539 9.37914 7.84999 9.06176 8.51957 8.43582C9.18916 7.80106 9.52395 6.98116 9.52395 5.95849V5.94967ZM12.2463 16.0265C12.2463 14.7041 11.7265 13.5933 10.6957 12.7116C9.70896 11.8917 8.546 11.4774 7.19802 11.4774H2.14091V20.5492H7.19802C8.6341 20.5492 9.8235 20.1613 10.7574 19.3766C11.753 18.5391 12.2551 17.4283 12.2551 16.0265H12.2463ZM38.2896 22.6739H36.1487V20.461C34.4043 22.2066 32.5101 23.0706 30.4484 23.0706C28.052 23.0706 26.1138 22.33 24.6336 20.8577C23.1535 19.3678 22.4222 17.4194 22.4222 15.0215C22.4222 12.6235 23.1623 10.6927 24.6336 9.18519C26.1226 7.66882 28.0608 6.91063 30.4484 6.91063C32.5541 6.91063 34.4571 7.67763 36.1487 9.20282V7.13985H38.2896V22.6739ZM36.1575 14.9862C36.1575 13.2671 35.6377 11.8653 34.5893 10.7809C33.5585 9.67889 32.1753 9.13229 30.4661 9.13229C28.7569 9.13229 27.3913 9.67889 26.3428 10.7809C25.2944 11.8653 24.7746 13.2671 24.7746 14.9862C24.7746 16.7053 25.2944 18.0983 26.3428 19.2091C27.3913 20.3111 28.7657 20.8577 30.4661 20.8577C32.1664 20.8577 33.5849 20.3111 34.6157 19.2268C35.6465 18.1424 36.1663 16.723 36.1663 14.9862H36.1575ZM60.1568 22.7091H46.9061L47.3477 0H49.5062L49.0646 20.5492H60.1568V22.7091Z" fill="currentColor"/>
+<path d="M106.146 22.7708H105.239L90.138 5.42071V22.7708H87.9795V0.377886H88.8077L103.988 18.16V0.360254H106.146V22.7708ZM127.018 20.6461C125.467 22.2154 123.591 22.9912 121.397 22.9912C119.203 22.9912 117.309 22.2154 115.758 20.6638C114.208 19.1121 113.432 17.2255 113.432 15.0215C113.432 12.8174 114.208 10.9308 115.758 9.37915C117.309 7.82751 119.194 7.05169 121.397 7.05169C123.6 7.05169 125.467 7.82751 127.018 9.37915L125.52 10.8779C124.331 9.68771 122.992 9.09703 121.512 9.09703C119.926 9.09703 118.516 9.70534 117.291 10.9308C116.076 12.1474 115.476 13.5404 115.476 15.1361C115.476 16.7318 116.067 18.0542 117.256 19.1915C118.446 20.3111 119.82 20.8754 121.397 20.8754C122.974 20.8754 124.393 20.3023 125.52 19.1474L127.018 20.6461ZM149 22.7091H137.793V0.342622H149V2.48494H139.934V9.37915H149V11.5215H139.934V20.558H149V22.7179V22.7091Z" fill="currentColor"/>
+<path d="M20.5189 46.1078C19.5321 47.104 18.3427 47.6065 16.9419 47.6065C15.5411 47.6065 14.3429 47.1128 13.3561 46.1254C12.3694 45.138 11.876 43.939 11.876 42.5372C11.876 41.1355 12.3694 39.9365 13.3561 38.9491C14.3429 37.9617 15.5411 37.468 16.9419 37.468C18.3427 37.468 19.5321 37.9617 20.5189 38.9491L19.5674 39.9012C18.8097 39.143 17.9639 38.7639 17.0124 38.7639C15.9992 38.7639 15.1094 39.1518 14.3252 39.9365C13.5499 40.7123 13.1711 41.6027 13.1711 42.6166C13.1711 43.6304 13.5499 44.4768 14.3076 45.1997C15.0653 45.9138 15.9375 46.2753 16.9419 46.2753C17.9463 46.2753 18.8449 45.9138 19.5674 45.1821L20.5189 46.1342V46.1078Z" fill="currentColor"/>
+<path d="M57.5224 49.1835H50.2979V36.982H51.4785V48.0021H57.5312V49.1835H57.5224Z" fill="currentColor"/>
+<path d="M100.287 46.5746H98.9306V45.7811C98.217 46.3894 97.336 46.698 96.2787 46.698C93.7326 46.698 92.4639 45.2874 92.4639 42.4575V36.6829H93.8207V42.3605C93.8207 44.3088 94.64 45.2874 96.2787 45.2874C97.1157 45.2874 97.7677 45.0229 98.2258 44.5028C98.6928 43.9826 98.9218 43.295 98.9218 42.4575V36.7093H100.279V46.5834L100.287 46.5746Z" fill="currentColor"/>
+<path d="M137.493 44.9698C137.493 46.2482 137.088 47.2885 136.286 48.1084C135.485 48.9283 134.454 49.3338 133.176 49.3338C131.996 49.3338 130.965 48.9371 130.066 48.1348V49.1663H128.903V37.0001H130.066V41.8577C131.009 41.0819 132.049 40.7028 133.176 40.7028C134.463 40.7028 135.502 41.0996 136.295 41.8842C137.097 42.66 137.493 43.6915 137.493 44.9698ZM136.286 45.0315C136.286 44.097 136.004 43.3389 135.432 42.757C134.868 42.1751 134.119 41.893 133.176 41.893C132.234 41.893 131.511 42.1928 130.939 42.7834C130.357 43.3653 130.075 44.1235 130.075 45.0315C130.075 45.9396 130.366 46.6978 130.939 47.2797C131.52 47.8615 132.26 48.1436 133.176 48.1436C134.093 48.1436 134.841 47.8527 135.414 47.2797C135.996 46.6978 136.286 45.9484 136.286 45.0315Z" fill="currentColor"/>
+<path d="M87.2397 37.7575H80.8698L78.5968 31.1454H67.2315L64.9584 37.7575H59.0467L69.9627 8.66431H75.8744L87.2397 37.7575ZM69.0464 27.1782H76.773L72.6763 17.0396L69.0376 27.1782H69.0464Z" fill="#a34f45"/>
+</g>
+</svg>
+</a>
+<div class="header-contact"><div><a class="phone" href="tel:+79264790550">+7 (926) 479-05-50</a><button class="text-button" data-contact="">Заказать обратный звонок</button></div><button class="button button-header" data-contact="" type="button">Запись на приём</button></div>
+<button aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню" class="menu-toggle">Меню <span aria-hidden="true">☰</span></button>
+</div>
+<div class="header-bottom container"><div aria-label="Социальные сети" class="socials header-socials"><a aria-label="WhatsApp" href="https://wa.me/79264790550"><img alt="" height="26" src="assets/f2cb2.svg" width="26"/></a><a aria-label="Контакты в Telegram" href="contacts.html"><img alt="" height="26" src="assets/15ff8.svg" width="26"/></a><a aria-label="Социальные сети центра" href="contacts.html"><img alt="" height="26" src="assets/f3ef5.svg" width="26"/></a></div>
+<nav aria-label="Основная навигация" id="navigation"><a href="catalog.html">Услуги</a><a href="offers.html">Акции и абонементы</a><a href="prices.html">Прайс</a><a href="specialists.html">Специалисты</a><a href="about.html">О нас</a><a href="blog.html">Блог</a><a href="patients.html">Инфо</a><a href="contacts.html">Контакты</a></nav>
+<button aria-label="Поиск по странице" class="search-toggle text-button"><img alt="" height="16" src="assets/6fc99.svg" width="16"/>Поиск</button>
+</div>
+</header>
+<div class="hero-copy container"><p class="eyebrow">Центр косметологии и ухода за лицом и телом</p><h1 id="hero-title">Красота внутри<br/>и снаружи</h1></div>
+<div class="hero-offer" id="offers"><div aria-label="Предложения центра" aria-roledescription="карусель" class="container offer-grid" role="region" tabindex="0"><h2>Первый визит<br/>со скидкой 30%</h2><div aria-live="polite" class="offer-description"><p class="offer-status">Акция 28.11.2026</p><p>Лицо + шея от 36 500 ₽ + ФДТ<br/>+ зона вокруг глаз в подарок</p></div><button aria-label="Подробнее об акции" class="button button-outline-light button-hero-stencil" data-offer=""><span class="hero-cta-label">Подробнее об акции</span><svg aria-hidden="true" class="hero-cta-cutout" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><mask height="100%" id="hero-cta-mask" maskunits="userSpaceOnUse" width="100%" x="0" y="0"><rect fill="white" height="100%" width="100%"></rect><text dominant-baseline="central" fill="black" text-anchor="middle" x="50%" y="50%">Подробнее об акции</text></mask></defs><rect fill="white" height="100%" mask="url(#hero-cta-mask)" rx="6" width="100%"></rect></svg></button><div class="slider-controls"><button aria-label="Предыдущее предложение" data-offer-prev=""><img alt="" height="32" src="assets/6a0de.svg" width="32"/></button><button aria-label="Следующее предложение" data-offer-next=""><img alt="" height="32" src="assets/4cabb.svg" width="32"/></button></div></div></div>
+</section>
+<main id="main">
+<section aria-labelledby="intro-title" class="intro"><div class="container intro-layout"><div class="intro-facts"><div class="fact fact-years"><strong>26</strong><p>лет заботимся о красоте и здоровье</p></div><div class="fact fact-services"><strong>25 000+</strong><p>довольных клиентов</p></div><div class="fact fact-team"><strong>20</strong><p>профильных специалистов</p></div><i class="dot dot-one"></i><i class="dot dot-two"></i></div><div class="intro-text"><h2 id="intro-title">Медицинский подход и салонный сервис: внимание<br/>к результату<br/>и безопасности</h2><div><p>Каждый результат начинается с профессионального поиска решения проблемы</p><button class="button button-white" data-contact="">Запись на консультацию</button></div></div></div></section>
+<section aria-labelledby="services-title" class="services section container" id="services"><div class="section-heading"><h2 id="services-title">Косметология и уход<br/>за телом в одном месте</h2><a class="button button-outline-dark" href="catalog.html">В каталог</a></div><div aria-label="Направления услуг, прокрутка по горизонтали" class="service-track" id="service-cards" tabindex="0">
+<a class="service-card" href="catalog.html"><span class="service-image"><img alt="Уход за кожей лица" height="450" loading="lazy" src="assets/c6b7b.png" width="366"/><span class="service-hover"><span class="service-choose">Подобрать услугу</span></span></span>
+<div class="service-info">
+<h3>Медицинская косметология</h3>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
+<span class="service-description">Эстетическая косметология, аппаратные и инъекционные методики</span>
+<span class="service-price">от 5 000 ₽</span>
+</div></a>
+<a class="service-card" href="catalog.html?direction=body"><span class="service-image"><img alt="Массаж и уход за телом" height="450" loading="lazy" src="assets/ab338.png" width="366"/><span class="service-hover"><span class="service-choose">Подобрать услугу</span></span></span>
+<div class="service-info">
+<h3>Массаж и тело</h3>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
+<span class="service-description">Массаж, коррекция фигуры и <span style="white-space:nowrap">SPA-программы</span></span>
+<span class="service-price">от 2 600 ₽</span>
+</div></a>
+<a class="service-card" href="catalog.html?direction=hair"><span class="service-image"><img alt="Уход за волосами" height="450" loading="lazy" src="assets/5bc03.png" width="366"/><span class="service-hover"><span class="service-choose">Подобрать услугу</span></span></span>
+<div class="service-info">
+<h3>Волосы</h3>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
+<span class="service-description">Стрижки, окрашивание и профессиональный уход</span>
+<span class="service-price">от 2 800 ₽</span>
+</div></a>
+<a class="service-card" href="catalog.html?direction=nail"><span class="service-image"><img alt="Маникюр и педикюр" height="450" loading="lazy" src="assets/392dd.png" width="366"/><span class="service-hover"><span class="service-choose">Подобрать услугу</span></span></span>
+<div class="service-info">
+<h3>Маникюр и педикюр</h3>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
+<span class="service-description">Маникюр, педикюр, покрытие и подология</span>
+<span class="service-price">от 2 150 ₽</span>
+</div></a>
+<a class="service-card" href="catalog.html?direction=epilation"><span class="service-image"><img alt="Эпиляция" height="450" loading="lazy" src="assets/e6a9d.png" width="366"/><span class="service-hover"><span class="service-choose">Подобрать услугу</span></span></span>
+<div class="service-info">
+<h3>Лазерная эпиляция</h3>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
+<span class="service-description">Диодная лазерная эпиляция лица и тела</span>
+<span class="service-price">от 1 250 ₽</span>
+</div></a>
+<a class="service-card" href="catalog.html?direction=men"><span class="service-image"><img alt="Уход для мужчин" height="450" loading="lazy" src="assets/88f71.png" width="366"/><span class="service-hover"><span class="service-choose">Подобрать услугу</span></span></span>
+<div class="service-info">
+<h3>Услуги для мужчин</h3>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
+<span class="service-description">Стрижки, косметология, массаж и ногтевой сервис</span>
+<span class="service-price">от 1 000 ₽</span>
+</div></a>
+</div><div aria-hidden="true" class="track-rule"><span></span></div></section>
+<section aria-label="Бренды" class="brands"><div class="container"><h2 class="eyebrow">Мы работаем с брендами<br/>мирового уровня</h2></div><div class="brand-band"><div class="brand-track"><img alt="Amenity" src="assets/eae05.svg"/><img alt="La Mente" src="assets/8da27.svg"/><img alt="Label.m" src="assets/142e8.svg"/><img alt="Londa" src="assets/82679.svg"/><img alt="CREA" src="assets/188c9.svg"/><span aria-label="Amenity" class="brand-amenity" role="img"><img alt="" src="assets/d277a.svg" style="left:16.7%;top:0"/><img alt="" src="assets/bf772.svg" style="left:49.35%;top:0"/><img alt="" src="assets/b14e3.svg" style="left:66.12%;top:0"/><img alt="" src="assets/a1b6d.svg" style="left:69.23%;top:0"/><img alt="" src="assets/f7960.svg" style="left:84.3%;top:0"/><img alt="" src="assets/c496c.svg" style="left:35.91%;top:0"/><img alt="" src="assets/b9d6f.svg" style="left:0.1%;top:0"/></span><img alt="Профессиональная косметика" src="assets/efe00.svg"/></div></div></section>
+</main>
+<dialog aria-labelledby="dialog-title" id="contact-dialog"><button aria-label="Закрыть окно" class="dialog-close">×</button><h2 id="dialog-title">Запись на консультацию</h2><p id="dialog-description">Администратор поможет выбрать специалиста и удобное время.</p><div class="dialog-actions"><a class="button button-dark" href="tel:+79264790550">Позвонить +7 (926) 479-05-50</a><a class="button button-outline-dark" href="https://wa.me/79264790550">Написать в WhatsApp</a><a href="mailto:balanceclub@bk.ru">balanceclub@bk.ru</a></div><p class="dialog-hours">Пн–вс, 9:00–21:00</p></dialog>
+<dialog aria-labelledby="search-title" id="search-dialog"><button aria-label="Закрыть поиск" class="dialog-close">×</button><h2 id="search-title">Поиск по странице</h2><form id="search-form"><label class="sr-only" for="search-input">Что ищем?</label><input id="search-input" placeholder="Услуга или раздел" required="" type="search"/><button class="button button-dark">Найти</button></form><p id="search-status" role="status"></p></dialog>
+<script>
+const contactDialog = document.querySelector('#contact-dialog');
+const dialogTitle = document.querySelector('#dialog-title');
+const dialogDescription = document.querySelector('#dialog-description');
+function showContact(title = 'Запись на консультацию', description = 'Администратор поможет выбрать специалиста и удобное время.') { dialogTitle.textContent = title; dialogDescription.textContent = description; contactDialog.showModal(); }
+document.querySelectorAll('[data-contact]').forEach(button => button.addEventListener('click', () => showContact()));
+document.querySelectorAll('[data-gift]').forEach(button => button.addEventListener('click', () => showContact('Подарочный сертификат', 'Свяжитесь с администратором, чтобы выбрать номинал и оформить сертификат.')));
+document.querySelectorAll('[data-offer]').forEach(button => button.addEventListener('click', () => { const gift = document.querySelector('.offer-grid').dataset.giftOffer === 'true'; showContact(gift ? 'Подарочный сертификат' : document.body.classList.contains('home-current') ? document.querySelector('.offer-grid h2').textContent : 'RF-лифтинг Scarlet — скидка 10%', gift ? 'Свяжитесь с администратором, чтобы выбрать номинал и оформить сертификат.' : document.body.classList.contains('home-current') ? 'Условия предложения и запись уточните у администратора.' : 'Акция 28.11.2026. Лицо + шея от 36 500 ₽ + ФДТ, зона вокруг глаз в подарок. Условия и запись уточните у администратора.'); }));
+document.querySelectorAll('dialog').forEach(dialog => { dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close()); dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } }); });
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#navigation');
+menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') !== 'true'; menuButton.setAttribute('aria-expanded', String(open)); navigation.classList.toggle('is-open', open); menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню'); });
+navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { navigation.classList.remove('is-open'); menuButton.setAttribute('aria-expanded', 'false'); }));
+const searchDialog = document.querySelector('#search-dialog'); document.querySelector('.search-toggle').addEventListener('click', () => searchDialog.showModal());
+document.querySelector('#search-form').addEventListener('submit', event => { event.preventDefault(); const query = document.querySelector('#search-input').value.trim().toLocaleLowerCase('ru'); const sections = [...document.querySelectorAll('main section')]; const match = sections.find(section => section.textContent.toLocaleLowerCase('ru').includes(query)); if (match && query) { searchDialog.close(); match.scrollIntoView(); match.setAttribute('tabindex', '-1'); match.focus({ preventScroll: true }); } else document.querySelector('#search-status').textContent = 'Не нашли совпадений. Попробуйте другое слово.'; });
+// Keep underline motion; tint only links with dark text on light surfaces.
+(() => {
+ const prepare = event => {
+  const link = event.target.closest('a,button');
+  if (!link || link.classList.contains('button')) return;
+  link.classList.remove('light-underline-hover');
+  const style = getComputedStyle(link);
+  const rgb = style.color.match(/[\d.]+/g)?.map(Number);
+  const line = ['::after','::before'].some(pseudo => {
+   const s = getComputedStyle(link,pseudo);
+   return s.content !== 'none' && s.content !== 'normal' && parseFloat(s.height) <= 3 && parseFloat(s.height) > 0;
+  });
+  if (!style.textDecorationLine.includes('underline') && !line) return;
+  if (!rgb || .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2] > 190) return;
+  for(let node=link;node;node=node.parentElement){
+   const bg=getComputedStyle(node).backgroundColor.match(/[\d.]+/g)?.map(Number);
+   if(bg && (bg.length<4 || bg[3]>.9)){
+    if(.2126*bg[0]+.7152*bg[1]+.0722*bg[2]<190) return;
+    break;
+   }
+  }
+  link.classList.add('light-underline-hover');
+ };
+ document.addEventListener('pointerover',prepare);
+ document.addEventListener('focusin',prepare);
+})();
+</script>
+</body></html>
