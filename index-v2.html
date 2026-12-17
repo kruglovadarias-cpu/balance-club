@@ -21,27 +21,24 @@
 <style>
 .home-current .service-card {flex-direction:column; min-width:0}
 .service-info {display:flex; flex:1; flex-direction:column; gap:8px; position:relative}
-.service-info h3 {padding-right:26px; line-height:1.2}
-.service-info svg {position:absolute; right:0; top:2px; color:var(--secondary); transition:transform .25s}
-.service-description {color:var(--secondary); font-size:16px; line-height:1.35}
+.home-current .service-card h3 {font-size:20px; padding-right:40px; line-height:1.2}
+.service-info svg {position:absolute; right:0; top:2px; color:var(--secondary)}
+.service-description {color:var(--secondary); font-size:14px; margin-right:40px; line-height:1.35}
 .service-price {margin-top:auto; padding-top:6px; font-size:18px; font-weight:500; color:var(--text)}
-.home-current .service-hover {justify-content:flex-end}
+.home-current .service-image {overflow:hidden; cursor:pointer}
 .home-current .brands {padding-bottom:64px}
 @media(max-width:560px){
-  .service-description {font-size:14px}
   .service-price {font-size:16px}
   .home-current .brands {padding-bottom:32px}
 }
 @media(max-width:385px){
   .home-current .service-card {flex-basis:max(78vw,272px)}
   .home-current .service-image {height:max(96vw,334px)}
-  .service-description {font-size:13px}
-  .home-current .service-card h3 {font-size:16px}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .service-card:hover .service-info svg {transform:translate(2px,-2px)}
+  .home-current .service-image img {transition:scale .5s ease}
+  .home-current .service-image:hover img {scale:1.05}
 }
-@media(hover:none){.home-current .service-hover {display:none}}
 </style>
 </head>
 <body class="design-current home-current">
@@ -77,42 +74,42 @@
 <main id="main">
 <section aria-labelledby="intro-title" class="intro"><div class="container intro-layout"><div class="intro-facts"><div class="fact fact-years"><strong>26</strong><p>лет заботимся о красоте и здоровье</p></div><div class="fact fact-services"><strong>25 000+</strong><p>довольных клиентов</p></div><div class="fact fact-team"><strong>20</strong><p>профильных специалистов</p></div><i class="dot dot-one"></i><i class="dot dot-two"></i></div><div class="intro-text"><h2 id="intro-title">Медицинский подход и салонный сервис: внимание<br/>к результату<br/>и безопасности</h2><div><p>Каждый результат начинается с профессионального поиска решения проблемы</p><button class="button button-white" data-contact="">Запись на консультацию</button></div></div></div></section>
 <section aria-labelledby="services-title" class="services section container" id="services"><div class="section-heading"><h2 id="services-title">Косметология и уход<br/>за телом в одном месте</h2><a class="button button-outline-dark" href="catalog.html">В каталог</a></div><div aria-label="Направления услуг, прокрутка по горизонтали" class="service-track" id="service-cards" tabindex="0">
-<a class="service-card" href="catalog.html"><span class="service-image"><img alt="Уход за кожей лица" height="450" loading="lazy" src="assets/c6b7b.png" width="366"/><span class="service-hover"><span class="service-choose">Подобрать услугу</span></span></span>
+<a class="service-card" href="catalog.html"><span class="service-image"><img alt="Уход за кожей лица" height="450" loading="lazy" src="assets/c6b7b.png" width="366"/></span>
 <div class="service-info">
 <h3>Медицинская косметология</h3>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
 <span class="service-description">Эстетическая косметология, аппаратные и инъекционные методики</span>
 <span class="service-price">от 5 000 ₽</span>
 </div></a>
-<a class="service-card" href="catalog.html?direction=body"><span class="service-image"><img alt="Массаж и уход за телом" height="450" loading="lazy" src="assets/ab338.png" width="366"/><span class="service-hover"><span class="service-choose">Подобрать услугу</span></span></span>
+<a class="service-card" href="catalog.html?direction=body"><span class="service-image"><img alt="Массаж и уход за телом" height="450" loading="lazy" src="assets/ab338.png" width="366"/></span>
 <div class="service-info">
 <h3>Массаж и тело</h3>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
 <span class="service-description">Массаж, коррекция фигуры и <span style="white-space:nowrap">SPA-программы</span></span>
 <span class="service-price">от 2 600 ₽</span>
 </div></a>
-<a class="service-card" href="catalog.html?direction=hair"><span class="service-image"><img alt="Уход за волосами" height="450" loading="lazy" src="assets/5bc03.png" width="366"/><span class="service-hover"><span class="service-choose">Подобрать услугу</span></span></span>
+<a class="service-card" href="catalog.html?direction=hair"><span class="service-image"><img alt="Уход за волосами" height="450" loading="lazy" src="assets/5bc03.png" width="366"/></span>
 <div class="service-info">
 <h3>Волосы</h3>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
 <span class="service-description">Стрижки, окрашивание и профессиональный уход</span>
 <span class="service-price">от 2 800 ₽</span>
 </div></a>
-<a class="service-card" href="catalog.html?direction=nail"><span class="service-image"><img alt="Маникюр и педикюр" height="450" loading="lazy" src="assets/392dd.png" width="366"/><span class="service-hover"><span class="service-choose">Подобрать услугу</span></span></span>
+<a class="service-card" href="catalog.html?direction=nail"><span class="service-image"><img alt="Маникюр и педикюр" height="450" loading="lazy" src="assets/392dd.png" width="366"/></span>
 <div class="service-info">
 <h3>Маникюр и педикюр</h3>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
 <span class="service-description">Маникюр, педикюр, покрытие и подология</span>
 <span class="service-price">от 2 150 ₽</span>
 </div></a>
-<a class="service-card" href="catalog.html?direction=epilation"><span class="service-image"><img alt="Эпиляция" height="450" loading="lazy" src="assets/e6a9d.png" width="366"/><span class="service-hover"><span class="service-choose">Подобрать услугу</span></span></span>
+<a class="service-card" href="catalog.html?direction=epilation"><span class="service-image"><img alt="Эпиляция" height="450" loading="lazy" src="assets/e6a9d.png" width="366"/></span>
 <div class="service-info">
 <h3>Лазерная эпиляция</h3>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
 <span class="service-description">Диодная лазерная эпиляция лица и тела</span>
 <span class="service-price">от 1 250 ₽</span>
 </div></a>
-<a class="service-card" href="catalog.html?direction=men"><span class="service-image"><img alt="Уход для мужчин" height="450" loading="lazy" src="assets/88f71.png" width="366"/><span class="service-hover"><span class="service-choose">Подобрать услугу</span></span></span>
+<a class="service-card" href="catalog.html?direction=men"><span class="service-image"><img alt="Уход для мужчин" height="450" loading="lazy" src="assets/88f71.png" width="366"/></span>
 <div class="service-info">
 <h3>Услуги для мужчин</h3>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
