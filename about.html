@@ -49,7 +49,7 @@
   </style>
   <script>
     const menuPreview = new URLSearchParams(location.search).get('menu');
-    if (['glass', 'solid', 'plain', 'compact', 'outline'].includes(menuPreview)) {
+    if (['glass', 'solid', 'plain', 'compact', 'outline', 'text'].includes(menuPreview)) {
       document.documentElement.dataset.menuPreview = menuPreview;
     }
   </script>
@@ -64,7 +64,7 @@
       }
       [data-menu-preview] .about-page .header.site-header .header-contact {grid-column:3; width:100%; min-width:0; justify-content:flex-end}
       [data-menu-preview] .about-page .header.site-header .header-contact .button-header {
-        min-width:0; max-width:100%; padding:0 6px; line-height:1.08; white-space:normal; text-wrap:balance;
+        min-width:0; max-width:100%; padding:0 6px; line-height:1.08; white-space:nowrap;
       }
       [data-menu-preview] .about-page .header.site-header .button-header::before {inset:-1px; border-radius:0}
       [data-menu-preview] .about-page .header.site-header .menu-toggle {
@@ -84,25 +84,29 @@
       [data-menu-preview="solid"] .about-page .header.site-header .menu-toggle {
         background:#fff; color:#83847c;
       }
-      :is([data-menu-preview="compact"],[data-menu-preview="outline"]) .about-page .header.site-header .menu-toggle {
+      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"]) .about-page .header.site-header .menu-toggle {
         width:32px; height:32px;
       }
-      :is([data-menu-preview="compact"],[data-menu-preview="outline"]) .menu-toggle::before {inset:-6px}
-      :is([data-menu-preview="compact"],[data-menu-preview="outline"]) .menu-toggle span {
+      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"]) .menu-toggle::before {inset:-6px}
+      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"]) .menu-toggle span {
         width:16px; height:1px; box-shadow:0 -5px currentColor,0 5px currentColor;
       }
       [data-menu-preview="compact"] .about-page .header.site-header .menu-toggle {
         border:1px solid rgba(255,255,255,.58);
       }
-      :is([data-menu-preview="compact"],[data-menu-preview="outline"]) .about-page .header.site-header .header-contact .button-header {
+      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"]) .about-page .header.site-header .header-contact .button-header {
         padding:0 5px; font-weight:500; color:white; text-shadow:0 1px 3px #0006;
         border-color:rgba(255,255,255,.78);
       }
       [data-menu-preview="compact"] .about-page .header.site-header .header-contact .button-header {
         background:rgba(255,255,255,.18); border-color:transparent;
       }
-      :is([data-menu-preview="compact"],[data-menu-preview="outline"]) .about-page .header.site-header .button-header::before {
+      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"]) .about-page .header.site-header .button-header::before {
         content:none;
+      }
+      [data-menu-preview="text"] .about-page .header.site-header .header-contact .button-header {
+        background:transparent; border:0; padding:0; text-decoration:underline;
+        text-underline-offset:4px; text-decoration-thickness:1px; text-decoration-color:rgba(255,255,255,.75);
       }
       [data-menu-preview] .header.site-header nav.is-open {
         max-height:calc(100dvh - 64px); overflow-y:auto; flex-wrap:nowrap;
@@ -174,6 +178,14 @@
 <dialog id="search-dialog" aria-labelledby="search-title"><button class="dialog-close" aria-label="Закрыть поиск">×</button><h2 id="search-title">Поиск по странице</h2><form id="search-form"><label class="sr-only" for="search-input">Что ищем?</label><input id="search-input" type="search" placeholder="Услуга или раздел" required><button class="button button-dark">Найти</button></form><p id="search-status" role="status"></p></dialog>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+  if (document.documentElement.dataset.menuPreview) {
+    const booking = document.querySelector('.header-contact .button-header');
+    const fullLabel = booking.textContent;
+    const narrow = matchMedia('(max-width:375px)');
+    const updateLabel = () => { booking.textContent = narrow.matches ? 'Записаться' : fullLabel; };
+    narrow.addEventListener('change', updateLabel);
+    updateLabel();
+  }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches || !window.gsap || !window.SplitText || !window.IntersectionObserver) return;
 
