@@ -104,3 +104,10 @@
  .about-hero .hero-values p{position:static;font-size:12px;justify-self:start}
  .about-hero .hero-values .dot{display:none}
 }
+
+/* Keep the approved seven-line title and a 32px gap below breadcrumbs. */
+.about-hero .about-title-line{display:block;white-space:nowrap}
+@media(min-width:561px){
+ .about-hero-content{position:relative;top:auto;bottom:auto;margin-top:32px}
+ .about-hero h1{font-size:min(36px,4.4svh,3.7vw);width:max-content;max-width:none}
+}
