@@ -47,6 +47,48 @@
       .hero-values .value-nails {--step:4}
     }
   </style>
+  <script>
+    const menuPreview = new URLSearchParams(location.search).get('menu');
+    if (['glass', 'solid', 'plain'].includes(menuPreview)) {
+      document.documentElement.dataset.menuPreview = menuPreview;
+    }
+  </script>
+  <style>
+    @media (max-width:560px) {
+      [data-menu-preview] .about-page .header.site-header .header-top {
+        grid-template-columns:minmax(0,1fr) clamp(88px,26vw,100px) minmax(0,1fr);
+        column-gap:8px; align-items:center;
+      }
+      [data-menu-preview] .about-page .header.site-header .header-logo {
+        grid-column:2; width:100%; justify-self:center;
+      }
+      [data-menu-preview] .about-page .header.site-header .header-contact {grid-column:3; width:100%; min-width:0; justify-content:flex-end}
+      [data-menu-preview] .about-page .header.site-header .header-contact .button-header {
+        min-width:0; max-width:100%; padding:0 6px; line-height:1.08; white-space:normal; text-wrap:balance;
+      }
+      [data-menu-preview] .about-page .header.site-header .button-header::before {inset:-1px; border-radius:0}
+      [data-menu-preview] .about-page .header.site-header .menu-toggle {
+        grid-area:1/1; position:relative; justify-self:start;
+        display:flex; align-items:center; justify-content:center; line-height:0; width:44px; height:32px;
+        border-radius:6px; padding:0; color:white;
+      }
+      [data-menu-preview] .menu-toggle::before {content:""; position:absolute; inset:-6px 0}
+      [data-menu-preview] .menu-toggle span {
+        position:absolute; inset:0; margin:auto; display:block; font-size:0; width:20px; height:1.5px; background:currentColor;
+        box-shadow:0 -6px currentColor,0 6px currentColor; border-radius:2px;
+      }
+      [data-menu-preview="glass"] .about-page .header.site-header .menu-toggle {
+        border:1px solid rgba(255,255,255,.72); background:rgba(255,255,255,.14);
+        -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+      }
+      [data-menu-preview="solid"] .about-page .header.site-header .menu-toggle {
+        background:#fff; color:#83847c;
+      }
+      [data-menu-preview] .header.site-header nav.is-open {
+        max-height:calc(100dvh - 64px); overflow-y:auto; flex-wrap:nowrap;
+      }
+    }
+  </style>
 </head>
 <body class="about-page">
 <a class="skip-link" href="#main">Перейти к содержимому</a>
