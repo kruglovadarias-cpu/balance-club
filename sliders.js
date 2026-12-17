@@ -101,6 +101,22 @@ const brandTrack = document.querySelector('.brand-track');
 });
 
 
+// Locked to the approved About ribbon speed; loop length differs on the homepage.
+if (document.body.classList.contains('home-current') && brandTrack) {
+  const syncHomeBrandSpeed = () => {
+    const style = getComputedStyle(brandTrack);
+    const zoom = parseFloat(style.zoom) || 1;
+    const referenceDistance = 2197.726; // Measured half-loop, including the seam gap, on About.
+    const referenceDuration = matchMedia('(max-width:560px)').matches ? 38 : 50;
+    const pixelsPerSecond = referenceDistance * zoom / referenceDuration;
+    const loopDistance = (brandTrack.offsetWidth + parseFloat(style.columnGap)) * zoom / 2;
+    brandTrack.style.setProperty('--brand-duration', loopDistance / pixelsPerSecond + 's');
+  };
+  syncHomeBrandSpeed();
+  new ResizeObserver(syncHomeBrandSpeed).observe(brandTrack);
+}
+
+
 const balanceWordmark = document.querySelector('.balance-wordmark');
 if (balanceWordmark && brandTrack) {
   const balanceTrack = document.createElement('div');
