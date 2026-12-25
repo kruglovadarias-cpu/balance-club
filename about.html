@@ -49,7 +49,7 @@
   </style>
   <script>
     const menuPreview = new URLSearchParams(location.search).get('menu');
-    if (['glass', 'solid', 'plain', 'compact', 'outline', 'text'].includes(menuPreview)) {
+    if (['glass', 'solid', 'plain', 'compact', 'outline', 'text', 'pen-left', 'pen-right'].includes(menuPreview)) {
       document.documentElement.dataset.menuPreview = menuPreview;
     }
   </script>
@@ -84,30 +84,38 @@
       [data-menu-preview="solid"] .about-page .header.site-header .menu-toggle {
         background:#fff; color:#83847c;
       }
-      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"]) .about-page .header.site-header .menu-toggle {
+      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"],[data-menu-preview^="pen-"]) .about-page .header.site-header .menu-toggle {
         width:32px; height:32px;
       }
-      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"]) .menu-toggle::before {inset:-6px}
-      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"]) .menu-toggle span {
+      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"],[data-menu-preview^="pen-"]) .menu-toggle::before {inset:-6px}
+      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"],[data-menu-preview^="pen-"]) .menu-toggle span {
         width:16px; height:1px; box-shadow:0 -5px currentColor,0 5px currentColor;
       }
       [data-menu-preview="compact"] .about-page .header.site-header .menu-toggle {
         border:1px solid rgba(255,255,255,.58);
       }
-      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"]) .about-page .header.site-header .header-contact .button-header {
+      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"],[data-menu-preview^="pen-"]) .about-page .header.site-header .header-contact .button-header {
         padding:0 5px; font-weight:500; color:white; text-shadow:0 1px 3px #0006;
         border-color:rgba(255,255,255,.78);
       }
       [data-menu-preview="compact"] .about-page .header.site-header .header-contact .button-header {
         background:rgba(255,255,255,.18); border-color:transparent;
       }
-      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"]) .about-page .header.site-header .button-header::before {
+      :is([data-menu-preview="compact"],[data-menu-preview="outline"],[data-menu-preview="text"],[data-menu-preview^="pen-"]) .about-page .header.site-header .button-header::before {
         content:none;
       }
       [data-menu-preview="text"] .about-page .header.site-header .header-contact .button-header {
         background:transparent; border:0; padding:0; text-decoration:underline;
         text-underline-offset:4px; text-decoration-thickness:1px; text-decoration-color:rgba(255,255,255,.75);
       }
+      [data-menu-preview^="pen-"] .about-page .header.site-header .header-contact .button-header {
+        background:transparent; padding:0; border:0; height:44px; gap:clamp(5px,calc(10vw - 29px),7px);
+        font-size:clamp(11px,3.3vw,12px); line-height:1.12; letter-spacing:-.025em; text-decoration:none;
+        text-align:left; white-space:pre;
+      }
+      [data-menu-preview="pen-right"] .header-contact .button-header {flex-direction:row-reverse; text-align:right}
+      [data-menu-preview="pen-right"] .booking-copy {text-align:right}
+      .booking-pen {display:block; flex:none; width:clamp(26px,8vw,30px); height:auto; aspect-ratio:1}
       [data-menu-preview] .header.site-header nav.is-open {
         max-height:calc(100dvh - 64px); overflow-y:auto; flex-wrap:nowrap;
       }
@@ -181,8 +189,22 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.documentElement.dataset.menuPreview) {
     const booking = document.querySelector('.header-contact .button-header');
     const fullLabel = booking.textContent;
-    const narrow = matchMedia('(max-width:375px)');
-    const updateLabel = () => { booking.textContent = narrow.matches ? 'Записаться' : fullLabel; };
+    const pen = menuPreview.startsWith('pen-');
+    const narrow = matchMedia(pen ? '(max-width:560px)' : '(max-width:375px)');
+    const updateLabel = () => {
+      if (!pen || !narrow.matches) {
+        booking.textContent = narrow.matches ? 'Записаться' : fullLabel;
+        return;
+      }
+      booking.innerHTML = `<svg class="booking-pen" aria-hidden="true" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="70" fill="white"/>
+        <g transform="translate(42 94) rotate(-45)" fill="#2d2d2d">
+          <path d="M0 0 5 -2.5V2.5Z M6 -3 19 -7.5V7.5L6 3Z M20 -7.5H65V7.5H20Z M66 -7.5H72A7.5 7.5 0 0 1 72 7.5H66Z"/>
+          <path d="M29 1H46M59 -8V8" stroke="white" stroke-width="1.6"/>
+          <path d="M62 5V13H40" fill="none" stroke="#2d2d2d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+      </svg><span class="booking-copy">Запись<br>на приём</span>`;
+    };
     narrow.addEventListener('change', updateLabel);
     updateLabel();
   }
