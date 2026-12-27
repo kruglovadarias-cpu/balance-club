@@ -187,3 +187,11 @@ body .header.site-header-light .brand-logo-svg path{fill:#fff}
 
 /* Approved ribbon: homepage logos, About speed. Shared by both pages. */
 :is(.home-current,.about-page) .brand-slot{flex-basis:349.346px}:is(.home-current,.about-page) .brand-slot:nth-child(7n+3),:is(.home-current,.about-page) .brand-slot:nth-child(7n+7){flex-basis:350.949px}:is(.home-current,.about-page) .brand-slot>img{left:auto;top:auto}:is(.home-current,.about-page) .brand-slot:nth-child(7n+1)>img{left:4.87px;top:67.31px}:is(.home-current,.about-page) .brand-slot:nth-child(7n+2)>img{left:47.27px;top:69.26px}:is(.home-current,.about-page) .brand-slot:nth-child(7n+3)>img{left:89.4px;top:62.36px}:is(.home-current,.about-page) .brand-slot:nth-child(7n+4)>img{left:110px;top:60px}:is(.home-current,.about-page) .brand-slot:nth-child(7n+5)>img{left:104.72px;top:60.2px}:is(.home-current,.about-page) .brand-slot:nth-child(7n+6) .brand-amenity{position:absolute;left:65.86px;top:67.22px;width:218.61px;height:39.504px;overflow:hidden}:is(.home-current,.about-page) .brand-slot:nth-child(7n+7)>img{left:94px;top:63px}
+
+/* Gold A and interactive accents on all Balance Club pages. */
+body .brand-logo-svg path[d^="M87.239"]{fill:#CBA25F!important}
+body .light-underline-hover:is(:hover,:focus-visible),
+body .back-link:is(:hover,:focus-visible),
+body .header.site-header nav a:is(:hover,:focus-visible),
+body.home-current .service-card:hover .service-info :is(.service-title,svg){color:#CBA25F!important;text-decoration-color:#CBA25F!important}
+body .header.site-header nav a::after{background-color:#CBA25F}
