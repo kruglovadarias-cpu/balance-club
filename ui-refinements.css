@@ -156,22 +156,21 @@ body.inner-page .page-title.page-title,body.inner-page .catalog-hero-rest h1{fon
 /* Two-tone logo and red hover on underlined links over light surfaces. */
 .brand-logo-svg{display:block;width:100%;height:100%;color:#fff}
 body .header.site-header-dark .brand-logo-svg{color:#2d2d2d}
-body .light-underline-hover:hover,body .light-underline-hover:focus-visible{color:#a34f45!important;text-decoration-color:#a34f45!important}
-body .light-underline-hover:hover::after,body .light-underline-hover:focus-visible::after,body .light-underline-hover:hover::before,body .light-underline-hover:focus-visible::before{background-color:currentColor!important;border-color:currentColor!important}
+body .light-underline-hover:where(:not(.site-header nav a,.site-header .header-socials a)):hover,body .light-underline-hover:where(:not(.site-header nav a,.site-header .header-socials a)):focus-visible{color:#a34f45!important;text-decoration-color:#a34f45!important}
+body .light-underline-hover:where(:not(.site-header nav a,.site-header .header-socials a)):hover::after,body .light-underline-hover:where(:not(.site-header nav a,.site-header .header-socials a)):focus-visible::after,body .light-underline-hover:where(:not(.site-header nav a,.site-header .header-socials a)):hover::before,body .light-underline-hover:where(:not(.site-header nav a,.site-header .header-socials a)):focus-visible::before{background-color:currentColor!important;border-color:currentColor!important}
 
 /* Visible back arrows share their link's hover colour. */
 body .back-link:hover,body .back-link:focus-visible{color:#a34f45!important}
 .back-arrow{display:inline-flex;align-items:center;justify-content:center;width:10px;height:8px;vertical-align:middle;flex:none;margin-right:4px}
 .back-arrow svg{display:block;width:8px;height:10px;transform:rotate(-90deg)}
 body .footer{background:#2d2d2d!important}
-body:not(.home-current) .header.site-header nav a[aria-current=page]{text-decoration:none}
-body:not(.home-current) .header.site-header nav a:hover{ text-decoration:underline;text-underline-offset:5px}
-/* Navigation: red text and a line drawn from left to right on hover. */
+/* Keep the original label color and draw only the underline. */
 body .header.site-header nav a{position:relative;text-decoration:none!important}
-body .header.site-header nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#a34f45;transform:scaleX(0);transform-origin:left center}
-body .header.site-header nav a:hover,body .header.site-header nav a:focus-visible{color:#a34f45!important}
-body .header.site-header nav a:hover::after,body .header.site-header nav a:focus-visible::after{transform:scaleX(1);animation:underline-redraw .45s linear both!important}
-@media(prefers-reduced-motion:reduce){body .header.site-header nav a::after{transition:none;animation:none!important}}
+body .header.site-header nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left center}
+body .header.site-header nav a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:no-preference){
+  body .header.site-header nav a:is(:hover,:focus-visible)::after{animation:underline-redraw .45s linear both!important}
+}
 /* Header booking button: the fill slides down, leaving its outline. */
 body .header.site-header .button-header{--header-button-fill:#2d2d2d;position:relative;isolation:isolate;overflow:hidden;background:transparent;border:1px solid var(--header-button-fill);transition:color .3s ease}
 body .header.site-header-light .button-header{--header-button-fill:#fff}
@@ -179,9 +178,6 @@ body .header.site-header .button-header::before{content:"";position:absolute;ins
 body .header.site-header .button-header:hover,body .header.site-header .button-header:focus-visible{background:transparent;color:var(--header-button-fill)}
 body .header.site-header .button-header:hover::before,body .header.site-header .button-header:focus-visible::before{transform:translateY(102%)}
 @media(prefers-reduced-motion:reduce){body .header.site-header .button-header,body .header.site-header .button-header::before{transition:none}}
-/* White navigation stays white over photography. */
-body .header.site-header-light nav a:hover,body .header.site-header-light nav a:focus-visible{color:#fff!important}
-body .header.site-header-light nav a::after{background:#fff}
 /* Logos over photography are entirely white, including the central A. */
 body .header.site-header-light .brand-logo-svg path{fill:#fff}
 
@@ -190,11 +186,9 @@ body .header.site-header-light .brand-logo-svg path{fill:#fff}
 
 /* Gold A and interactive accents on all Balance Club pages. */
 body .brand-logo-svg path[d^="M87.239"]{fill:#CBA25F!important}
-body .light-underline-hover:is(:hover,:focus-visible),
+body .light-underline-hover:where(:not(.site-header nav a,.site-header .header-socials a)):is(:hover,:focus-visible),
 body .back-link:is(:hover,:focus-visible),
-body .header.site-header nav a:is(:hover,:focus-visible),
 body.home-current .service-card:hover .service-info :is(.service-title,svg){color:#CBA25F!important;text-decoration-color:#CBA25F!important}
-body .header.site-header nav a::after{background-color:#CBA25F}
 
 /* Draw the line under the map label, leaving the pin unchanged. */
 body a.map-link {
@@ -216,3 +210,21 @@ body a.map-link:is(:hover,:focus-visible) {
 @media(prefers-reduced-motion:reduce){
   body a.map-link,.footer .socials a,.footer .socials a img {transition:none}
 }
+
+/* SVG circles with transparent cutouts, scoped to header social links. */
+.site-header .header-socials a{position:relative;border-radius:50%;line-height:0}
+.site-header .header-socials a img{display:block}
+.site-header .header-socials a::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:currentColor;opacity:0;
+  -webkit-mask:var(--social-cutout) center/contain no-repeat;
+  mask:var(--social-cutout) center/contain no-repeat;
+}
+.site-header .header-socials a:is(:hover,:focus-visible)::after{opacity:1}
+.site-header .header-socials a:is(:hover,:focus-visible) img{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .site-header .header-socials a::after,.site-header .header-socials a img{transition:opacity .2s ease}
+}
+.site-header .header-socials a:nth-child(1){--social-cutout:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2026%2026%22%3E%3Cpath%20fill-rule=%22evenodd%22%20d=%22M0%2013a13%2013%200%201%200%2026%200a13%2013%200%201%200-26%200ZM17.2994%2010.3124C15.7959%207.99992%2012.7262%207.31242%2010.3456%208.74993C8.0277%2010.1874%207.27594%2013.3125%208.77946%2015.625L8.90475%2015.8125L8.40358%2017.6875L10.283%2017.1875L10.4709%2017.3125C11.2853%2017.75%2012.1624%2018%2013.0394%2018C13.9791%2018%2014.9188%2017.75%2015.7332%2017.25C18.0512%2015.75%2018.7403%2012.6875%2017.2994%2010.3124ZM15.9838%2015.125C15.7332%2015.5%2015.42%2015.75%2014.9815%2015.8125C14.7309%2015.8125%2014.4177%2015.9375%2013.1647%2015.4375C12.0997%2014.9375%2011.2227%2014.125%2010.5962%2013.1875C10.2203%2012.75%2010.0324%2012.1875%209.96974%2011.625C9.96974%2011.1249%2010.1577%2010.6874%2010.4709%2010.3749C10.5962%2010.2499%2010.7215%2010.1874%2010.8468%2010.1874H11.16C11.2853%2010.1874%2011.4106%2010.1874%2011.4733%2010.4374C11.5986%2010.7499%2011.9118%2011.5%2011.9118%2011.5625C12.0133%2011.6638%2011.9425%2012.0318%2011.8491%2012.125C11.7275%2012.2463%2011.4474%2012.5108%2011.5359%2012.6875C11.7865%2013.0625%2012.0997%2013.4375%2012.413%2013.75C12.7888%2014.0625%2013.1647%2014.3125%2013.6032%2014.5C13.7285%2014.5625%2013.8538%2014.5625%2013.9165%2014.4375C13.9791%2014.3125%2014.2924%2014%2014.4177%2013.875C14.5429%2013.75%2014.6056%2013.75%2014.7309%2013.8125L15.7332%2014.3125C15.8585%2014.375%2015.9838%2014.4375%2016.0465%2014.5C16.1091%2014.6875%2016.1091%2014.9375%2015.9838%2015.125Z%22/%3E%3C/svg%3E")}
+.site-header .header-socials a:nth-child(2){--social-cutout:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2026%2026%22%3E%3Cpath%20fill-rule=%22evenodd%22%20d=%22M0%2013a13%2013%200%201%200%2026%200a13%2013%200%201%200-26%200ZM16.6529%208.05903C17.0711%207.86308%2017.4753%208.16394%2017.3156%208.82808L15.7541%2016.4564C15.645%2016.9988%2015.3303%2017.1275%2014.8919%2016.8773L12.5131%2015.056L11.37%2016.2089C11.2366%2016.3424%2011.1314%2016.455%2010.8935%2016.455L11.0557%2013.9389L15.4688%209.81043C15.6621%209.6325%2015.427%209.54481%2015.1696%209.70698L9.72271%2013.2697L7.36847%2012.5085C6.86119%2012.3471%206.8576%2011.985%207.48335%2011.7245L16.6529%208.05903Z%22/%3E%3C/svg%3E")}
+.site-header .header-socials a:nth-child(3){--social-cutout:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2026%2026%22%3E%3Cpath%20fill-rule=%22evenodd%22%20d=%22M0%2013a13%2013%200%201%200%2026%200a13%2013%200%201%200-26%200ZM12.2505%2016.3255H13.006C13.006%2016.3255%2013.2326%2016.2873%2013.3459%2016.1728C13.4592%2016.0583%2013.4592%2015.8292%2013.4592%2015.8292C13.4592%2015.8292%2013.4592%2014.8366%2013.9125%2014.6839C14.3658%2014.5312%2014.9702%2015.6765%2015.5746%2016.0964C16.0278%2016.44%2016.3678%2016.3637%2016.3678%2016.3637L18.0298%2016.3255C18.0298%2016.3255%2018.8986%2016.2873%2018.4831%2015.562C18.4454%2015.5238%2018.2565%2015.0657%2017.2366%2014.1113C16.1789%2013.1187%2016.33%2013.3096%2017.5766%2011.5917C18.332%2010.5609%2018.6342%209.95013%2018.5587%209.64472C18.4831%209.37749%2017.9165%209.45384%2017.9165%209.45384H16.0278C16.0278%209.45384%2015.8768%209.41567%2015.8012%209.49202C15.6879%209.56837%2015.6501%209.6829%2015.6501%209.6829C15.6501%209.6829%2015.3479%2010.4846%2014.9702%2011.1718C14.1392%2012.5843%2013.7992%2012.6606%2013.6859%2012.5843C13.3837%2012.3934%2013.4592%2011.7444%2013.4592%2011.3245C13.4592%209.95013%2013.6859%209.37749%2013.0437%209.22479C12.8549%209.18661%2012.7038%209.14844%2012.1749%209.14844C11.495%209.14844%2010.9284%209.14844%2010.6262%209.30114C10.3996%209.41567%2010.2485%209.64472%2010.3618%209.64472C10.4751%209.64472%2010.7773%209.72108%2010.9284%209.91196C11.0795%2010.2555%2011.0795%2010.8282%2011.0795%2010.8282C11.0795%2010.8282%2011.1928%2012.4697%2010.8151%2012.6606C10.5507%2012.8133%2010.2107%2012.5079%209.45525%2011.2099C9.07752%2010.5609%208.77533%209.79743%208.77533%209.79743C8.77533%209.79743%208.73755%209.64472%208.62423%209.56837C8.51091%209.49202%208.32204%209.45384%208.32204%209.45384H6.54669C6.54669%209.45384%206.28227%209.45384%206.16895%209.56837C6.09341%209.6829%206.16895%209.87378%206.16895%209.87378C6.16895%209.87378%207.56657%2013.1569%209.15306%2014.8366C10.6262%2016.44%2012.2505%2016.3255%2012.2505%2016.3255V16.3255Z%22/%3E%3C/svg%3E")}
