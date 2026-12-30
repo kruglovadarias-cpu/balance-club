@@ -366,3 +366,7 @@ body .mailing-copy a{text-decoration:underline;color:var(--link)}
  body .footer .newsletter>p{font-size:16px;margin-bottom:15px}
  body .footer .footer-line{color:#ffffffb3}
 }
+
+body .footer .newsletter .consent{margin:12px 0 5px}
+body .footer .newsletter .mailing-note{margin:0 0 12px 24px;font-size:12px;line-height:1.2;color:white}
+body .footer .newsletter .mailing-note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
