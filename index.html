@@ -5,8 +5,8 @@
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Balance Club — центр косметологии и ухода за лицом и телом</title>
 <meta content="Красота в балансе с заботой о здоровье. Косметология, уход за лицом и телом, волосы, маникюр и педикюр. Москва, проспект Вернадского, 95, корпус 4." name="description"/>
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('home-motion-pending');window.__balanceEntranceTimer=setTimeout(function(){document.documentElement.classList.remove('home-motion-pending');window.__balanceEntranceExpired=true;},3000);}</script>
-<meta content="#66717d" name="theme-color"/><link href="styles.css?v=0a5f0d0354f8" rel="stylesheet"/><link href="ui-refinements.css?v=3797f42a1359" rel="stylesheet"/>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('home-motion-pending');document.addEventListener('DOMContentLoaded',()=>{if(document.documentElement.classList.contains('home-motion-pending'))window.__balanceEntranceTimer=setTimeout(function(){document.documentElement.classList.remove('home-motion-pending');window.__balanceEntranceExpired=true;},3000);},{once:true});}</script>
+<meta content="#66717d" name="theme-color"/><link href="styles.css?v=0a5f0d0354f8" rel="stylesheet"/><link href="ui-refinements.css?v=bc26m1" rel="stylesheet"/>
 <link as="font" crossorigin="" href="assets/fonts/Involve-Regular.ttf" rel="preload" type="font/ttf"/>
 <link as="image" href="assets/a1254.png" rel="preload"/><script defer="" src="app.js?v=20261202-red"></script><script defer="" src="sliders.js?v=cf1e7d325ac0"></script>
 <link href="design-current.css?v=f8907964227b" rel="stylesheet"/><script defer="" src="design-current.js?v=20261202-underline"></script>
@@ -17,6 +17,35 @@
 <script src="assets/SplitText-3.13.0.min.js" defer></script>
 <script src="interior-motion.js?v=20261201-full" defer></script>
 <script src="home-motion.js?v=20261201" defer></script>
+<style>
+.home-current .service-card {flex-direction:column; min-width:0}
+.service-info {display:flex; flex:1; flex-direction:column; gap:8px; position:relative}
+.service-info .service-title {color:var(--secondary); font-weight:500; font-size:20px; padding-right:40px; line-height:1.2}
+.service-info svg {position:absolute; right:0; top:2px; color:var(--secondary); opacity:0}
+.home-current .service-card .service-image.hair-photo::after {content:none}
+.home-current .hair-photo img {transform:none}
+@media (hover:hover){
+  .service-card:hover .service-title, .service-card:hover .service-info svg {color:#a34f45}
+  .service-card:hover .service-info svg {opacity:1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .service-info svg {transition:opacity .22s ease}
+}
+.service-description {color:var(--secondary); font-size:14px; margin-right:40px; line-height:1.35}
+.service-price {margin-top:auto; padding-top:6px; font-size:18px; font-weight:500; color:var(--text)}
+.home-current .service-image {overflow:hidden; cursor:pointer}
+@media(max-width:560px){
+  .service-price {font-size:16px}
+}
+@media(max-width:385px){
+  .home-current .service-card {flex-basis:max(78vw,272px)}
+  .home-current .service-image {height:max(96vw,334px)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .home-current .service-image img {transition:scale .5s ease}
+  .home-current .service-image:hover img {scale:1.05}
+}
+</style>
 </head>
 <body class="design-current home-current">
 <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -37,7 +66,7 @@
 </g>
 </svg>
 </a>
-<div class="header-contact"><div><a class="phone" href="tel:+79264790550">+7 (926) 479-05-50</a><button class="text-button" data-contact="">Заказать обратный звонок</button></div><button class="button button-header" data-contact="" type="button">Запись на приём</button></div>
+<div class="header-contact"><div><a class="phone" href="tel:+79264790550">+7 (926) 479-05-50</a><button class="text-button" data-contact="">Заказать обратный звонок</button></div><button class="button button-header" data-contact="" type="button" aria-label="Запись на приём"><span class="booking-full">Запись на приём</span><span class="booking-short">Запись</span></button></div>
 <button aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню" class="menu-toggle">Меню <span aria-hidden="true">☰</span></button>
 </div>
 <div class="header-bottom container"><div aria-label="Социальные сети" class="socials header-socials"><a aria-label="WhatsApp" href="https://wa.me/79264790550"><img alt="" height="26" src="assets/f2cb2.svg" width="26"/></a><a aria-label="Контакты в Telegram" href="contacts.html"><img alt="" height="26" src="assets/15ff8.svg" width="26"/></a><a aria-label="Социальные сети центра" href="contacts.html"><img alt="" height="26" src="assets/f3ef5.svg" width="26"/></a></div>
@@ -51,12 +80,48 @@
 <main id="main">
 <section aria-labelledby="intro-title" class="intro"><div class="container intro-layout"><div class="intro-facts"><div class="fact fact-years"><strong>26</strong><p>лет заботимся о красоте и здоровье</p></div><div class="fact fact-services"><strong>25 000+</strong><p>довольных клиентов</p></div><div class="fact fact-team"><strong>20</strong><p>профильных специалистов</p></div><i class="dot dot-one"></i><i class="dot dot-two"></i></div><div class="intro-text"><h2 id="intro-title">Медицинский подход и салонный сервис: внимание<br/>к результату<br/>и безопасности</h2><div><p>Каждый результат начинается с профессионального поиска решения проблемы</p><button class="button button-white" data-contact="">Запись на консультацию</button></div></div></div></section>
 <section aria-labelledby="services-title" class="services section container" id="services"><div class="section-heading"><h2 id="services-title">Косметология и уход<br/>за телом в одном месте</h2><a class="button button-outline-dark" href="catalog.html">В каталог</a></div><div aria-label="Направления услуг, прокрутка по горизонтали" class="service-track" id="service-cards" tabindex="0">
-<a class="service-card" href="catalog.html"><span class="service-image"><img alt="Уход за кожей лица" height="450" loading="lazy" src="assets/c6b7b.png" width="366"/><span class="service-hover"><span>Эстетическая и аппаратная косметология, инъекционные методики, дерматокосметология, контурная пластика.<br/><br/><br/>Уход, омоложение, коррекция.</span><span class="service-choose">Подобрать услугу</span></span></span><h3>Медицинская косметология</h3></a>
-<a class="service-card" href="catalog.html?direction=body"><span class="service-image"><img alt="Массаж и уход за телом" height="450" loading="lazy" src="assets/ab338.png" width="366"/><span class="service-hover"><span>Массаж и уход за телом</span><span class="service-choose">Подобрать услугу</span></span></span><h3>Массаж и тело</h3></a>
-<a class="service-card" href="catalog.html?direction=hair"><span class="service-image"><img alt="Уход за волосами" height="450" loading="lazy" src="assets/5bc03.png" width="366"/><span class="service-hover"><span>Уход за волосами</span><span class="service-choose">Подобрать услугу</span></span></span><h3>Волосы</h3></a>
-<a class="service-card" href="catalog.html?direction=nail"><span class="service-image"><img alt="Маникюр и педикюр" height="450" loading="lazy" src="assets/392dd.png" width="366"/><span class="service-hover"><span>Маникюр и педикюр</span><span class="service-choose">Подобрать услугу</span></span></span><h3>Маникюр и педикюр</h3></a>
-<a class="service-card" href="catalog.html?direction=epilation"><span class="service-image"><img alt="Эпиляция" height="450" loading="lazy" src="assets/e6a9d.png" width="366"/><span class="service-hover"><span>Лазерная эпиляция</span><span class="service-choose">Подобрать услугу</span></span></span><h3>Лазерная эпиляция</h3></a>
-<a class="service-card" href="catalog.html?direction=men"><span class="service-image"><img alt="Уход для мужчин" height="450" loading="lazy" src="assets/88f71.png" width="366"/><span class="service-hover"><span>Услуги для мужчин</span><span class="service-choose">Подобрать услугу</span></span></span><h3>Услуги для мужчин</h3></a>
+<a class="service-card" href="catalog.html"><span class="service-image"><img alt="Уход за кожей лица" height="450" loading="lazy" src="assets/c6b7b.png" width="366"/></span>
+<div class="service-info">
+<span class="service-title" role="heading" aria-level="3">Медицинская косметология</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
+<span class="service-description">Эстетическая косметология, аппаратные и инъекционные методики</span>
+<span class="service-price">от 5 000 ₽</span>
+</div></a>
+<a class="service-card" href="catalog.html?direction=body"><span class="service-image"><img alt="Массаж и уход за телом" height="450" loading="lazy" src="assets/ab338.png" width="366"/></span>
+<div class="service-info">
+<span class="service-title" role="heading" aria-level="3">Массаж и тело</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
+<span class="service-description">Массаж, коррекция фигуры и <span style="white-space:nowrap">SPA-программы</span></span>
+<span class="service-price">от 2 600 ₽</span>
+</div></a>
+<a class="service-card" href="catalog.html?direction=hair"><span class="service-image hair-photo"><img alt="Уход за волосами" height="450" loading="lazy" src="assets/hair-v2.jpg" width="366"/></span>
+<div class="service-info">
+<span class="service-title" role="heading" aria-level="3">Волосы</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
+<span class="service-description">Стрижки, окрашивание и профессиональный уход</span>
+<span class="service-price">от 2 800 ₽</span>
+</div></a>
+<a class="service-card" href="catalog.html?direction=nail"><span class="service-image"><img alt="Маникюр и педикюр" height="450" loading="lazy" src="assets/392dd.png" width="366"/></span>
+<div class="service-info">
+<span class="service-title" role="heading" aria-level="3">Маникюр и педикюр</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
+<span class="service-description">Маникюр, педикюр, покрытие и подология</span>
+<span class="service-price">от 2 150 ₽</span>
+</div></a>
+<a class="service-card" href="catalog.html?direction=epilation"><span class="service-image"><img alt="Эпиляция" height="450" loading="lazy" src="assets/e6a9d.png" width="366"/></span>
+<div class="service-info">
+<span class="service-title" role="heading" aria-level="3">Лазерная эпиляция</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
+<span class="service-description">Диодная лазерная эпиляция лица и тела</span>
+<span class="service-price">от 1 250 ₽</span>
+</div></a>
+<a class="service-card" href="catalog.html?direction=men"><span class="service-image"><img alt="Уход для мужчин" height="450" loading="lazy" src="assets/88f71.png" width="366"/></span>
+<div class="service-info">
+<span class="service-title" role="heading" aria-level="3">Услуги для мужчин</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4"/></svg>
+<span class="service-description">Стрижки, косметология, массаж и ногтевой сервис</span>
+<span class="service-price">от 1 000 ₽</span>
+</div></a>
 </div><div aria-hidden="true" class="track-rule"><span></span></div></section>
 <section aria-label="Бренды" class="brands"><div class="container"><h2 class="eyebrow">Мы работаем с брендами<br/>мирового уровня</h2></div><div class="brand-band"><div class="brand-track"><img alt="Amenity" src="assets/eae05.svg"/><img alt="La Mente" src="assets/8da27.svg"/><img alt="Label.m" src="assets/142e8.svg"/><img alt="Londa" src="assets/82679.svg"/><img alt="CREA" src="assets/188c9.svg"/><span aria-label="Amenity" class="brand-amenity" role="img"><img alt="" src="assets/d277a.svg" style="left:16.7%;top:0"/><img alt="" src="assets/bf772.svg" style="left:49.35%;top:0"/><img alt="" src="assets/b14e3.svg" style="left:66.12%;top:0"/><img alt="" src="assets/a1b6d.svg" style="left:69.23%;top:0"/><img alt="" src="assets/f7960.svg" style="left:84.3%;top:0"/><img alt="" src="assets/c496c.svg" style="left:35.91%;top:0"/><img alt="" src="assets/b9d6f.svg" style="left:0.1%;top:0"/></span><img alt="Профессиональная косметика" src="assets/efe00.svg"/></div></div></section>
 <section aria-labelledby="principles-title" class="principles container" id="principles"><div class="section-heading"><h2 id="principles-title">Аргументы,<br/>а не обещания</h2><div class="document-links"><button class="text-button" data-document="Лицензии и документы">Лицензии и документы</button></div></div><div class="principle-grid">

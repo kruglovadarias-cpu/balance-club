@@ -254,3 +254,78 @@ body.about-page .button.button-dark:is(:hover,:focus-visible)::before {
 @media(prefers-reduced-motion:reduce){
   body .button.button::before,body .header.site-header .button.button-header::before{transition:none}
 }
+
+/* Balance Club typography and controls */
+body[class] {
+  --text:#50565d; --secondary:#50565d; --heading:#596879; --link:#48576a; --control:#596878;
+}
+body :is(h1,h2,.page-title,.section-title):not(:where(.hero *,.about-hero *,.catalog-hero *,.intro *,.about *,.consultation *,.footer *,.goal-picker *,.catalog-goal-panel *,.procedure-banner *,.certificate-card *,.promotion-results *,.service-hover *,.about-layout *,.interior-story *,.service-goal-strip *)){color:var(--heading)}
+body :is(h3,h4,.small-link,.back-link,.breadcrumbs,.map-link,.document-links .text-button,.principle .text-button,.review-body a,.card-actions>a,.contact-columns h2,.service-info .service-title,.service-info svg):not(:where(.hero *,.about-hero *,.catalog-hero *,.about *,.intro *,.footer *,.consultation *,.goal-picker *,.certificate-card *,.promotion-results *,.service-hover *,.procedure-banner *,.interior-story *)){color:var(--link)}
+body .header.site-header-dark,body .header.site-header-dark nav {color:var(--link)}
+body .header.site-header-dark .button-header{--header-button-fill:var(--control)}
+body .header.site-header-light .header-contact .button-header:not(:hover,:focus-visible),
+body .button.button-white:not(:hover,:focus-visible){color:var(--link)}
+body .button.button-outline-dark,body .button.button-dark,body .filter-button,body .catalog-menu button{--text:var(--control)}
+body .button.button-outline-dark:not(:hover,:focus-visible){color:var(--control)}
+body .button.button-outline-dark,body .filter-button {border-color:var(--control)}
+body .filter-button:not([aria-pressed=true],[aria-current=page]){color:var(--control)}
+body .button.button-dark:not(:hover,:focus-visible){color:white}
+body .button.button-outline-light:not(.button-hero-stencil):is(:hover,:focus-visible){color:var(--link)}
+body .button-header .booking-short{display:none}
+@media(max-width:560px){
+ body .header.site-header .header-top.container,body #home .header.site-header .header-top {
+  display:grid;grid-template-columns:minmax(0,1fr) 73px 44px;gap:8px;
+  padding-block:15px 0;height:59px;align-items:center;
+ }
+ body .header.site-header .header-logo{grid-column:1;grid-row:1;justify-self:start;width:100px;height:34px}
+ body .header.site-header .header-contact{grid-column:2;grid-row:1;width:73px}
+ body .header.site-header .header-contact>div{display:none}
+ body .header.site-header .header-contact .button.button-header,body #home .site-header .header-contact .button.button-header {
+  width:73px;min-width:0;height:44px;min-height:44px;padding:0;font-size:14px;font-weight:500;letter-spacing:0;
+ }
+ body .button-header .booking-full,body .header.site-header .menu-toggle span{display:none}
+ body .button-header .booking-short{display:inline}
+ body .header.site-header .menu-toggle {
+  grid-column:3;grid-row:1;position:relative;display:grid;place-items:center;
+  width:44px;height:44px;border:0;padding:0;border-radius:4px;
+  color:inherit;background:rgb(255 255 255 / 10%);
+  -webkit-backdrop-filter:blur(5.3px);backdrop-filter:blur(5.3px);
+  font-size:0;cursor:pointer;
+ }
+ body .header.site-header-dark .menu-toggle{background:rgb(89 104 120 / 10%);color:var(--control)}
+ body .header.site-header .menu-toggle::before,body .header.site-header .menu-toggle::after{
+  content:"";position:absolute;width:22px;height:2px;top:21px;left:11px;background:currentColor;border-radius:2px;transform:translateY(-4px)
+ }
+ body .header.site-header .menu-toggle::after{transform:translateY(4px)}
+ body .header.site-header .menu-toggle[aria-expanded=true]::before{transform:rotate(45deg)}
+ body .header.site-header .menu-toggle[aria-expanded=true]::after{transform:rotate(-45deg)}
+ body .header.site-header nav.is-open{top:10px;max-height:calc(100svh - 80px);overflow:auto}
+ body .header.site-header-light nav.is-open{background:#48576a;color:white}
+ body .header.site-header-dark nav.is-open{background:white;color:var(--link)}
+ body.home-current #home .hero-copy{display:flex;flex-direction:column;margin-top:20px;gap:4px}
+ body.home-current #home .hero-copy h1{order:-1;font-size:clamp(30px,9.744vw,38px);line-height:1;letter-spacing:-.05263em;font-weight:500;margin:0}
+ body.home-current #home .hero-copy .eyebrow{font-size:16px;font-weight:400;line-height:.9;margin:0;max-width:227px}
+}
+
+body.inner-page .info-copy h2{color:var(--heading)}
+body.design-current .tile-copy p{color:var(--text)}
+body .header.site-header .menu-toggle:is(:hover,:focus-visible){color:inherit!important}
+@media(max-width:560px){
+ body .site-header .header-bottom::before,body .site-header .header-bottom::after{display:none}
+ body.home-current #home .hero-picture img{height:120%;object-position:64.4% top}
+ body.home-current #home .offer-grid h2{font-weight:500}
+ body.home-current #home .offer-description{font-size:16px;font-weight:400}
+ body.home-current #home .offer-status{font-size:14px}
+ body.home-current #home .offer-grid .button-hero-stencil{background:white;color:var(--link);font-size:14px}
+ body.home-current #home .button-hero-stencil .hero-cta-cutout{display:none}
+ body.home-current #home .button-hero-stencil .hero-cta-label{opacity:1}
+}
+
+body .header.site-header-dark .button-header:not(:hover,:focus-visible){color:white}
+body .header.site-header-dark .button-header::before{background:#596878}
+body .header.site-header-dark .button-header{border-color:#596878}
+body.inner-page .small-link,body.design-current .small-link,
+body .info-menu>a,body .document-links,body .review-body a,body .contact-columns a:not(.button),
+body .breadcrumbs:not(.hero *,.catalog-hero *,.about-hero *) a{color:var(--link)}
+body .service-info .service-description{color:var(--secondary)}
+body .service-info .service-title,body .service-info svg{color:var(--link)}
