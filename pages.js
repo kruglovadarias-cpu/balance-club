@@ -63,7 +63,7 @@
     if (!form.reportValidity()) return;
     const email = new FormData(form).get('email');
     $('.form-status', form).textContent = 'Откроется письмо администратору для подтверждения подписки.';
-    location.href = 'mailto:balanceclub@bk.ru?subject=' + encodeURIComponent('Подписка на новости Balance Club') + '&body=' + encodeURIComponent('Хочу подписаться на новости центра. Мой email: ' + email);
+    location.href = 'mailto:balanceclub@bk.ru?subject=' + encodeURIComponent('Подписка на новости Balance Club') + '&body=' + encodeURIComponent('Согласен(на) получать новости и рекламу ООО «Баланс Клуб» по электронной почте на адрес ' + email + '.\n\nСогласен(на) на обработку этого адреса для подписки.\n\nУсловия рассылки: ' + new URL('mailing.html', location.href).href);
   });
   $$('[data-request-form]').forEach(form => form.addEventListener('submit', event => {
     event.preventDefault();
