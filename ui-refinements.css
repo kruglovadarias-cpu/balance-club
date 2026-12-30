@@ -370,3 +370,6 @@ body .mailing-copy a{text-decoration:underline;color:var(--link)}
 body .footer .newsletter .consent{margin:12px 0 5px}
 body .footer .newsletter .mailing-note{margin:0 0 12px 24px;font-size:12px;line-height:1.2;color:white}
 body .footer .newsletter .mailing-note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+body .footer .newsletter .consent{margin:14px 0;cursor:default}
+body .footer .newsletter .consent label{cursor:pointer}
