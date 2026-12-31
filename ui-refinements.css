@@ -457,14 +457,19 @@ body .footer .newsletter .consent label{cursor:pointer}
   }
 }
 
-/* Временный просмотр только по ссылке #preview-cards */
+/* Приближение фотографии при наведении на всю карточку услуги */
 #preview-cards:target { scroll-margin-top: 84px; }
-body:has(#preview-cards:target) .catalog-tile .asset-frame { overflow: hidden; }
-@media (prefers-reduced-motion: no-preference) {
-  body:has(#preview-cards:target) .catalog-tile .asset-frame img { transition: scale .35s ease-out !important; }
+.catalog-tile .asset-frame, .service-card .service-image { overflow: hidden; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body .catalog-tile .asset-frame img,
+  body.home-current .service-card .service-image img {
+    transition: scale .35s ease-out !important;
+  }
+  body .catalog-tile:hover .asset-frame img,
+  body.home-current .service-card:hover .service-image img { scale: 1.04; }
 }
 @media (hover: hover) and (pointer: fine) {
-  body:has(#preview-cards:target) .catalog-tile:hover .asset-frame img { scale: 1.04; }
+  .catalog-tile:hover .tile-copy h3 { color: #cba25f; }
 }
 
 /* Общий фон и белая поверхность текстовых карточек */
