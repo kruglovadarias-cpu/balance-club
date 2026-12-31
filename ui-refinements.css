@@ -423,3 +423,21 @@ body .footer .newsletter .consent label{cursor:pointer}
     transition: clip-path .3s ease !important;
   }
 }
+
+/* Каждая строка ссылки подчёркнута по ширине своего текста. */
+.team .section-heading a[data-team] { text-decoration: none; }
+.team [data-team] > span { display: inline-block; position: relative; }
+.team [data-team] > span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+}
+.team .section-heading a[data-team]:is(:hover, :focus-visible) { color: #cba25f; }
+@media (prefers-reduced-motion: no-preference) {
+  .team [data-team]:is(:hover, :focus-visible) > span::after {
+    animation: underline-redraw .45s linear both;
+  }
+}
