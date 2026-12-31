@@ -473,7 +473,7 @@ body, body.design-current.page-service {
   --card-background: #fff;
   background-color: var(--page-background);
 }
-body main :is(.catalog-tile, .tile-copy, .service-card, .service-info,
+body main :is(.catalog-tile, .tile-copy,
   .team-track article, .person-card, .blog-card, .promotion-card, .review-card) {
   background-color: var(--card-background);
 }
