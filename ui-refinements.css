@@ -373,3 +373,42 @@ body .footer .newsletter .mailing-note a{color:inherit;text-decoration:underline
 
 body .footer .newsletter .consent{margin:14px 0;cursor:default}
 body .footer .newsletter .consent label{cursor:pointer}
+
+/* Действия в карточке процедуры */
+.procedure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  container-type: inline-size;
+}
+.procedure-actions .button {
+  border: 1px solid var(--control);
+  white-space: nowrap;
+}
+.procedure-actions .procedure-book {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  color: white;
+  overflow: visible;
+  transition: color .3s ease;
+}
+.procedure-book::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--control);
+  border-radius: inherit;
+  clip-path: inset(0);
+  transition: clip-path .3s ease;
+}
+.procedure-actions .procedure-book:is(:hover,:focus-visible) { color: var(--control); }
+.procedure-book:is(:hover,:focus-visible)::before { clip-path: inset(0 0 100%); }
+@container (max-width: 475px) {
+  .procedure-actions .button { width: 100%; padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .procedure-actions .button { transition: none; }
+}
