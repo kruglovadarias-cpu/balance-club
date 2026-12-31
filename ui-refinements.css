@@ -414,9 +414,11 @@ body .footer .newsletter .consent label{cursor:pointer}
 
 /* На внутренних страницах pages.css отключает переходы через !important. */
 @media (prefers-reduced-motion: no-preference) {
+  body .header.site-header .button.button-header,
   .page-service :is(.procedure-book, .procedure-actions .button, .request-form .button) {
     transition: color .3s ease !important;
   }
+  body .header.site-header .button.button-header::before,
   .page-service :is(.procedure-book, .procedure-actions .button, .request-form .button)::before {
     transition: clip-path .3s ease !important;
   }
