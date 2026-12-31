@@ -418,8 +418,7 @@ body .footer .newsletter .consent label{cursor:pointer}
   transition: clip-path .3s ease;
 }
 .page-service .procedure-book:is(:hover,:focus-visible) { color: var(--control); }
-.procedure-book:is(:hover,:focus-visible)::before { clip-path: inset(0 0 100%); }
-.procedure-actions .procedure-book:is(:hover,:focus-visible)::before { clip-path: inset(100% 0 0); }
+.page-service .procedure-book:is(:hover,:focus-visible)::before { clip-path: inset(100% 0 0); }
 @container (max-width: 475px) {
   .procedure-actions .button { width: 100%; padding-inline: 10px; }
 }
