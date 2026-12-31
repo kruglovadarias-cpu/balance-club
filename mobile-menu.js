@@ -4,7 +4,7 @@
   const header = document.querySelector('.site-header');
   if (!trigger || !header) return;
   const media = matchMedia('(max-width: 850px)');
-  const arrow = '<svg class="bc-arrow" aria-hidden="true" viewBox="0 0 8 10"><path d="M4 10C3.55816 10 3.2 9.60642 3.2 9.12088V3.04853L1.37432 5.11745C1.06672 5.46602 0.560237 5.47464 0.243116 5.13662C-0.0740842 4.79859 -0.0819242 4.24202 0.225676 3.89354L3.42568 0.267121C3.57632 0.0963694 3.78352 0 4 0C4.21648 0 4.42368 0.0963694 4.57432 0.267121L7.77432 3.89354C8.08192 4.24202 8.07409 4.79859 7.75689 5.13662C7.43976 5.47464 6.93328 5.46602 6.62568 5.11745L4.8 3.04853V9.12088C4.8 9.60642 4.44184 10 4 10Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>';
+  const arrow = '<svg class="bc-arrow" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 6H1M5.5 1.5 1 6l4.5 4.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const names = ['Косметология','Массаж и тело','Волосы','Маникюр и педикюр','Лазерная эпиляция','Услуги для мужчин'];
   const items = [
     ['Эстетическая косметология','Аппаратные методики','Инъекционные методики'],
@@ -25,9 +25,9 @@
     <div class="bc-top"><button class="bc-close" aria-label="Закрыть меню" autofocus></button></div>
     <label class="bc-find"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Поиск по сайту" aria-label="Поиск по сайту" autocomplete="off"></label>
     <div class="bc-scroll">
-      <nav class="bc-main" aria-label="Разделы сайта"><button>Услуги${arrow}</button>${nav.filter(([t])=>t!=='Услуги').map(a=>link(...a)).join('')}</nav>
+      <nav class="bc-main" aria-label="Разделы сайта"><button>Услуги</button>${nav.filter(([t])=>t!=='Услуги').map(a=>link(...a)).join('')}</nav>
       <div class="bc-list" hidden><button class="bc-back" aria-label="Вернуться в меню">${arrow}Услуги</button>
-      ${names.map((name,i)=>`<button class="bc-parent" aria-expanded="false" aria-controls="bc-group-${i}">${name}</button><div id="bc-group-${i}" class="bc-sub" hidden>${items[i].map((item,j)=>link(item+arrow,url(i,j))).join('')}</div>`).join('')}
+      ${names.map((name,i)=>`<button class="bc-parent" aria-expanded="false" aria-controls="bc-group-${i}">${name}</button><div id="bc-group-${i}" class="bc-sub" hidden>${items[i].map((item,j)=>link(item,url(i,j))).join('')}</div>`).join('')}
       <a class="bc-all" href="catalog.html">Весь каталог</a></div>
       <div class="bc-search" hidden><button class="bc-back">${arrow}Назад в меню</button><div aria-live="polite"></div></div>
     </div>
@@ -79,6 +79,39 @@
     trigger.setAttribute('aria-expanded','false');
   });
   find('.bc-close').onclick=()=>dialog.close();
+  // Подсветка начинается при касании, даже если переход произойдёт сразу.
+  const scroll = find('.bc-scroll');
+  let pressed, pending;
+  // У короткого тапа начало и конец могут попасть в один кадр.
+  // Сохраняем цвет до смены экрана, не перехватывая прокрутку.
+  scroll.addEventListener('click',event=>{
+    const item=event.target.closest('button,a');
+    if(!item || !event.isTrusted || event.detail===0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+    event.preventDefault();
+    event.stopPropagation();
+    if(pending)return;
+    item.classList.add('bc-tapped');
+    pending=setTimeout(()=>{
+      pending=null;
+      item.classList.remove('bc-tapped');
+      if(dialog.open && item.isConnected && item.getClientRects().length)item.click();
+    },100);
+  },true);
+  function release() {
+    pressed?.classList.remove('bc-pressed');
+    pressed = null;
+  }
+  scroll.addEventListener('pointerdown', event => {
+    release();
+    if(event.isPrimary && event.button === 0) {
+      pressed = event.target.closest('a,button');
+      pressed?.classList.add('bc-pressed');
+    }
+  });
+  for(const event of ['pointercancel','pointerup','pointerleave','scroll']) {
+    scroll.addEventListener(event, release);
+  }
+  dialog.addEventListener('close',release);
   dialog.addEventListener('click',e=>{if(e.target.closest('a'))dialog.close()});
   find('.bc-bottom button').onclick=()=>{dialog.close();header.querySelector('.button-header').click()};
   main.querySelector('button').onclick=()=>{show(list);list.querySelector('button').focus()};
