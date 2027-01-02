@@ -69,11 +69,12 @@
   }
   trigger.setAttribute('aria-controls',dialog.id);
   trigger.setAttribute('aria-haspopup','dialog');
-  trigger.addEventListener('click',e=>{
-    if(!media.matches)return;
-    e.stopImmediatePropagation();
-    open();
-  },true);
+  // Пока загружается скрипт, кнопка запоминает первое нажатие.
+  trigger.onclick=()=>{
+    if(media.matches && !dialog.open) open();
+  };
+  const pendingOpen=trigger.hasAttribute('data-open-pending');
+  trigger.removeAttribute('data-open-pending');
   dialog.addEventListener('close',()=>{
     document.documentElement.classList.remove('bc-open');
     trigger.setAttribute('aria-expanded','false');
@@ -129,6 +130,8 @@
   input.oninput=results;
   input.onkeydown=e=>{if(e.key==='Enter')search.querySelector('a')?.click()};
   media.addEventListener('change',()=>{if(dialog.open)dialog.close()});
+
+  if(pendingOpen && media.matches) open();
 
   const params=new URLSearchParams(location.search);
   const pick=/^([0-4])-([0-2])$/.exec(params.get('section'));

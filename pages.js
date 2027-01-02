@@ -34,20 +34,6 @@
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
     });
   });
-  const menu = $('.menu-toggle');
-  const navigation = $('#navigation');
-  menu?.addEventListener('click', () => {
-    const open = menu.getAttribute('aria-expanded') !== 'true';
-    menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-    navigation.classList.toggle('is-open', open);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      menu?.setAttribute('aria-expanded', 'false');
-      navigation?.classList.remove('is-open');
-    }
-  });
   const search = $('#search-dialog');
   $('.search-toggle')?.addEventListener('click', () => { search.showModal(); $('#search-input').focus(); });
   $('#search-form')?.addEventListener('submit', event => {

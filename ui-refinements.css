@@ -311,9 +311,6 @@ body .button-header .booking-short{display:none}
  body .header.site-header .menu-toggle::after{transform:translateY(4px)}
  body .header.site-header .menu-toggle[aria-expanded=true]::before{transform:rotate(45deg)}
  body .header.site-header .menu-toggle[aria-expanded=true]::after{transform:rotate(-45deg)}
- body .header.site-header nav.is-open{top:10px;max-height:calc(100svh - 80px);overflow:auto}
- body .header.site-header-light nav.is-open{background:#48576a;color:white}
- body .header.site-header-dark nav.is-open{background:white;color:var(--link)}
  body.home-current #home .hero-copy{display:flex;flex-direction:column;margin-top:20px;gap:4px}
  body.home-current #home .hero-copy h1{order:-1;font-size:clamp(30px,9.744vw,38px);line-height:1;letter-spacing:-.05263em;font-weight:500;margin:0}
  body.home-current #home .hero-copy .eyebrow{font-size:16px;font-weight:400;line-height:.9;margin:0;max-width:227px}
