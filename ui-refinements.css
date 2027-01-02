@@ -504,9 +504,12 @@ html.bc-open,html.bc-open body{overflow:hidden}
 .bc-find input{background:transparent;border:none;outline:none;min-width:0;flex:1;color:inherit;font:inherit;font-size:16px;font-weight:400;line-height:21px;padding:0;height:100%}
 .bc-find input::placeholder{color:var(--link)}
 .bc-scroll{overflow-y:auto;min-height:0;flex:1;overscroll-behavior:contain}
-#bc-mobile .bc-main{display:block;position:static;background:none;box-shadow:none;padding:29px 0 0;transform:none;font-size:clamp(24px,8.35vw,30px);line-height:1.2;letter-spacing:0;font-weight:500}
-#bc-mobile .bc-main>*{min-height:44px;width:100%;letter-spacing:0;margin:0}
-#bc-mobile .bc-main>:nth-child(5){margin-top:32px}
+#bc-mobile .bc-main{display:block;position:static;background:none;box-shadow:none;padding:30px 0 0;transform:none;font-size:clamp(24px,8.35vw,30px);line-height:1.2;letter-spacing:0;font-weight:500}
+#bc-mobile .bc-main>*{min-height:38px;width:100%;letter-spacing:0;margin:0}
+#bc-mobile .bc-main>:nth-child(5){margin-top:38px}
+/* Оптическая компенсация боковых полей букв Involve */
+#bc-mobile .bc-main>:is(:nth-child(4),:nth-child(5)){position:relative;left:-1px}
+#bc-mobile .bc-main>:is(:nth-child(3),:nth-child(n+6)){position:relative;left:-2px}
 .bc-back{gap:10px;min-height:44px;justify-content:flex-start}
 .bc-back .bc-arrow{flex:none;width:12px;height:12px}
 #bc-mobile .bc-list .bc-back{font-size:26px;font-weight:400;line-height:32px;margin-bottom:10px}
@@ -551,15 +554,13 @@ body.bc-detail .bc-category .bc-back:active{color:#cba25f!important}
 #bc-mobile .bc-scroll :is(a,button){text-decoration:none}
 #bc-mobile .bc-scroll :focus-visible{outline:2px solid var(--control);outline-offset:-2px}
 @media(min-height:721px) and (max-height:800px){
-  #bc-mobile .bc-main{padding-top:12px}
   #bc-mobile .bc-bottom a{margin-bottom:2px}
 }
 @media (max-height: 720px) {
   .bc-shell {padding-block: max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom))}
   .bc-top {height:44px}
   .bc-find {margin:4px 0;height:44px}
-  #bc-mobile .bc-main {padding:0}
-  #bc-mobile .bc-main>:nth-child(5){margin-top:28px}
+  #bc-mobile .bc-main {padding-top:40px}
   .bc-bottom {padding-top:4px}
   #bc-mobile .bc-list .bc-back {margin-bottom:0}
   #bc-mobile .bc-parent {min-height:44px}
